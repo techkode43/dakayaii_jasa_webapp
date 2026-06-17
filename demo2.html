@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DakayaIIShop – Toko Online Demo DakayaII</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#333;background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+:root{--pk:#e91e63;--pk2:#c2185b;--dark:#1a1a2e;--light:#fff5f8;--green:#25D366;--border:#f0e0e6}
+
+/* ===== TOPBAR ===== */
+.topbar{background:var(--pk);color:#fff;text-align:center;padding:8px 16px;font-size:12px;font-weight:600;letter-spacing:.5px}
+.topbar span{background:rgba(255,255,255,0.25);padding:2px 10px;border-radius:50px;margin-left:8px}
+
+/* ===== NAVBAR ===== */
+nav{background:#fff;padding:14px 0;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(233,30,99,0.08)}
+.nw{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:22px;font-weight:900;color:var(--dark)}.logo span{color:var(--pk)}
+.nsearch{flex:1;max-width:420px;position:relative}
+.nsearch input{width:100%;padding:10px 44px 10px 16px;border:2px solid var(--border);border-radius:50px;font-size:13px;outline:none;transition:.3s;font-family:inherit}
+.nsearch input:focus{border-color:var(--pk)}
+.nsearch button{position:absolute;right:0;top:0;height:100%;padding:0 16px;background:var(--pk);border:none;border-radius:0 50px 50px 0;color:#fff;cursor:pointer;font-size:14px;transition:.3s}
+.nsearch button:hover{background:var(--pk2)}
+.nnav{display:flex;gap:24px;list-style:none}
+.nnav a{font-size:14px;font-weight:500;color:#555;transition:.3s;position:relative}
+.nnav a:hover{color:var(--pk)}
+.nnav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--pk);border-radius:2px;transition:.3s}
+.nnav a:hover::after{width:100%}
+.ncart{background:var(--pk);color:#fff;padding:10px 20px;border-radius:50px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;transition:.3s;border:none;font-family:inherit;position:relative}
+.ncart:hover{background:var(--pk2);transform:translateY(-1px)}
+.cart-badge{position:absolute;top:-6px;right:-6px;background:#ff9800;color:#fff;width:20px;height:20px;border-radius:50%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+</style>
+</head>
+<body>
+
+<style>
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,#fce4ec,#f8bbd9,#fff0f5);padding:70px 24px 50px}
+.hw{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.htag{display:inline-flex;align-items:center;gap:6px;background:rgba(233,30,99,0.12);color:var(--pk);font-size:12px;font-weight:700;padding:6px 18px;border-radius:50px;margin-bottom:18px;text-transform:uppercase;letter-spacing:1px;border:1px solid rgba(233,30,99,0.2)}
+.hero h1{font-size:40px;font-weight:900;color:var(--dark);line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:var(--pk)}
+.hero p{color:#666;font-size:15px;margin-bottom:28px;line-height:1.7}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:.3s;text-decoration:none}
+.btn-pk{background:var(--pk);color:#fff;box-shadow:0 8px 24px rgba(233,30,99,0.35)}
+.btn-pk:hover{background:var(--pk2);transform:translateY(-2px)}
+.btn-out{background:#fff;color:var(--pk);border:2px solid var(--pk)}
+.btn-out:hover{background:var(--pk);color:#fff}
+.hero-stats{display:flex;gap:24px}
+.hstat-item{text-align:center}
+.hstat-item h3{font-size:22px;font-weight:900;color:var(--dark)}
+.hstat-item p{font-size:11px;color:#999;margin-top:2px}
+.hero-img-box{border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(233,30,99,0.2);position:relative}
+.hero-img-box img{width:100%;height:320px;object-fit:cover;display:block}
+.hero-badge-float{position:absolute;bottom:20px;left:20px;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);padding:12px 18px;border-radius:14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.12)}
+.hero-badge-float i{font-size:20px;color:var(--pk)}
+.hero-badge-float strong{font-size:14px;color:var(--dark);display:block}
+.hero-badge-float span{font-size:11px;color:#999}
+
+/* ===== KATEGORI ===== */
+.section{padding:70px 24px}
+.sw{max-width:1100px;margin:0 auto}
+.sec-hd{text-align:center;margin-bottom:44px}
+.stag{display:inline-block;background:rgba(233,30,99,0.1);color:var(--pk);font-size:12px;font-weight:700;padding:5px 16px;border-radius:50px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.sec-hd h2{font-size:30px;font-weight:900;color:var(--dark);margin-bottom:8px}
+.sec-hd h2 span{color:var(--pk)}
+.sec-hd p{color:#999;font-size:14px}
+.bg-light{background:var(--light)}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat-card{background:#fff;border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;transition:.3s;border:2px solid transparent;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+.cat-card:hover,.cat-card.active{border-color:var(--pk);box-shadow:0 8px 24px rgba(233,30,99,0.15);transform:translateY(-4px)}
+.cat-ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 10px}
+.cat-card h4{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:3px}
+.cat-card p{font-size:10px;color:#aaa}
+</style>
+
+<style>
+/* ===== PRODUK ===== */
+.filter-tabs{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+.ftab{padding:9px 22px;border-radius:50px;border:2px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:#777;cursor:pointer;transition:.3s;font-family:inherit}
+.ftab:hover{border-color:var(--pk);color:var(--pk)}
+.ftab.active{background:var(--pk);color:#fff;border-color:var(--pk);box-shadow:0 6px 18px rgba(233,30,99,0.3)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pcard{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.07);transition:.3s;border:1px solid #f5f5f5;position:relative}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(233,30,99,0.15)}
+.pbadge-new{position:absolute;top:12px;left:12px;background:var(--pk);color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:50px;z-index:1}
+.pbadge-sale{position:absolute;top:12px;left:12px;background:#ff9800;color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:50px;z-index:1}
+.pwish{position:absolute;top:12px;right:12px;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);cursor:pointer;transition:.3s;border:none;font-size:14px;color:#ccc;z-index:1}
+.pwish:hover,.pwish.liked{color:var(--pk)}
+.pimg{height:160px;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.pcard:hover .pimg img{transform:scale(1.08)}
+.pinfo{padding:14px 16px 16px}
+.ptag{display:inline-block;background:rgba(233,30,99,0.1);color:var(--pk);font-size:10px;font-weight:700;padding:3px 10px;border-radius:50px;margin-bottom:8px;text-transform:uppercase}
+.pinfo h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px;line-height:1.3}
+.pinfo p{font-size:12px;color:#aaa;margin-bottom:10px}
+.pprices{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.pprice{font-size:17px;font-weight:900;color:var(--pk)}
+.pold{font-size:12px;color:#ccc;text-decoration:line-through}
+.pdiscount{font-size:10px;font-weight:700;color:#fff;background:#ff9800;padding:2px 7px;border-radius:50px}
+.prating{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.prating i{color:#ffc107;font-size:11px}
+.prating span{font-size:11px;color:#aaa}
+.abtn{width:100%;padding:10px;background:var(--pk);color:#fff;border:none;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.3s;font-family:inherit}
+.abtn:hover{background:var(--pk2);transform:translateY(-1px)}
+.show-more-wrap{text-align:center;margin-top:40px}
+.btn-more{display:inline-flex;align-items:center;gap:8px;padding:13px 36px;border-radius:50px;border:2px solid var(--pk);background:#fff;color:var(--pk);font-size:14px;font-weight:700;cursor:pointer;transition:.3s;font-family:inherit}
+.btn-more:hover{background:var(--pk);color:#fff}
+</style>
+
+<style>
+/* ===== FLASH SALE ===== */
+.flashsale{background:linear-gradient(135deg,var(--dark),#2d1b3e);padding:60px 24px}
+.fs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.fs-title{display:flex;align-items:center;gap:16px}
+.fs-title h2{font-size:28px;font-weight:900;color:#fff}
+.fs-title h2 span{color:#ff9800}
+.fs-badge{background:#ff9800;color:#fff;font-size:12px;font-weight:800;padding:6px 16px;border-radius:50px;animation:pulse-badge 2s infinite}
+@keyframes pulse-badge{0%,100%{box-shadow:0 0 0 0 rgba(255,152,0,0.5)}50%{box-shadow:0 0 0 8px rgba(255,152,0,0)}}
+.fs-timer{display:flex;align-items:center;gap:10px}
+.fs-timer p{color:rgba(255,255,255,0.6);font-size:13px;margin-right:4px}
+.timer-box{background:rgba(255,255,255,0.1);color:#fff;font-size:20px;font-weight:900;width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.15)}
+.timer-sep{color:rgba(255,255,255,0.5);font-size:20px;font-weight:900}
+.fs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fs-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;transition:.3s;cursor:pointer}
+.fs-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-4px)}
+.fs-img{height:140px;overflow:hidden}
+.fs-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.fs-card:hover .fs-img img{transform:scale(1.08)}
+.fs-info{padding:14px}
+.fs-info h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.fs-bar-wrap{background:rgba(255,255,255,0.1);border-radius:50px;height:6px;margin-bottom:8px;overflow:hidden}
+.fs-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,#ff9800,#e91e63)}
+.fs-prices{display:flex;align-items:center;gap:8px}
+.fs-price{font-size:16px;font-weight:900;color:#ff9800}
+.fs-old{font-size:11px;color:rgba(255,255,255,0.4);text-decoration:line-through}
+.fs-sold{font-size:10px;color:rgba(255,255,255,0.5);margin-top:4px}
+.fs-abtn{width:100%;margin-top:10px;padding:8px;background:var(--pk);color:#fff;border:none;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;transition:.3s;font-family:inherit}
+.fs-abtn:hover{background:var(--pk2)}
+
+/* ===== BANNER PROMO ===== */
+.promo-banners{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:0}
+.pbanner{border-radius:20px;padding:32px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;min-height:160px}
+.pb-content h3{font-size:20px;font-weight:900;color:#fff;margin-bottom:6px}
+.pb-content p{color:rgba(255,255,255,0.8);font-size:13px;margin-bottom:16px}
+.pb1{background:linear-gradient(135deg,#e91e63,#880e4f)}
+.pb2{background:linear-gradient(135deg,#7b1fa2,#4a148c)}
+.pb-deco{position:absolute;right:-20px;bottom:-20px;font-size:100px;opacity:0.12}
+.pbanner .btn-sm{padding:9px 20px;font-size:13px;background:rgba(255,255,255,0.2);color:#fff;border-radius:50px;border:2px solid rgba(255,255,255,0.4);font-weight:700;cursor:pointer;transition:.3s;font-family:inherit}
+.pbanner .btn-sm:hover{background:#fff;color:var(--pk)}
+</style>
+
+<style>
+/* ===== TESTIMONI ===== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{background:#fff;border-radius:18px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);border:1px solid var(--border);transition:.3s}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(233,30,99,0.12);border-color:rgba(233,30,99,0.2)}
+.tstars{color:#ffc107;font-size:14px;margin-bottom:14px;display:flex;gap:3px}
+.tcard p{font-size:14px;color:#666;line-height:1.7;font-style:italic;margin-bottom:20px}
+.tauthor{display:flex;align-items:center;gap:12px}
+.tavatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0}
+.ta1{background:linear-gradient(135deg,#e91e63,#c2185b)}
+.ta2{background:linear-gradient(135deg,#9c27b0,#6a1b9a)}
+.ta3{background:linear-gradient(135deg,#ff9800,#e65100)}
+.ta4{background:linear-gradient(135deg,#2196f3,#0d47a1)}
+.ta5{background:linear-gradient(135deg,#4caf50,#1b5e20)}
+.ta6{background:linear-gradient(135deg,#f44336,#b71c1c)}
+.tauthor h4{font-size:14px;font-weight:700;color:var(--dark)}
+.tauthor span{font-size:12px;color:#aaa;display:flex;align-items:center;gap:4px}
+.tauthor span i{color:var(--pk);font-size:10px}
+.tverified{background:rgba(233,30,99,0.1);color:var(--pk);font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;margin-left:6px}
+
+/* ===== CARA BELANJA ===== */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.steps-grid::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--pk),rgba(233,30,99,0.2));z-index:0}
+.step-card{background:#fff;border-radius:18px;padding:28px 20px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.06);position:relative;z-index:1;border:1px solid var(--border);transition:.3s}
+.step-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(233,30,99,0.12);border-color:rgba(233,30,99,0.2)}
+.step-num{width:48px;height:48px;background:var(--pk);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin:0 auto 16px;box-shadow:0 6px 18px rgba(233,30,99,0.35)}
+.step-card h4{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.step-card p{font-size:12px;color:#aaa;line-height:1.6}
+
+/* ===== NEWSLETTER ===== */
+.newsletter{background:linear-gradient(135deg,var(--pk),var(--pk2));padding:70px 24px;text-align:center}
+.newsletter h2{font-size:30px;font-weight:900;color:#fff;margin-bottom:10px}
+.newsletter p{color:rgba(255,255,255,0.85);font-size:15px;margin-bottom:32px}
+.nl-form{display:flex;gap:12px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.nl-form input{flex:1;min-width:240px;padding:14px 20px;border:none;border-radius:50px;font-size:14px;font-family:inherit;outline:none}
+.nl-form button{padding:14px 28px;background:var(--dark);color:#fff;border:none;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;transition:.3s;font-family:inherit}
+.nl-form button:hover{background:#000;transform:translateY(-2px)}
+.nl-note{color:rgba(255,255,255,0.6);font-size:12px;margin-top:12px}
+
+/* ===== FOOTER ===== */
+footer{background:var(--dark);padding:60px 24px 0}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:48px;padding-bottom:48px}
+.fbrand p{color:rgba(255,255,255,0.5);font-size:13px;margin-top:14px;line-height:1.8;margin-bottom:20px}
+.fsoc{display:flex;gap:10px}
+.fsoc a{width:38px;height:38px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;transition:.3s}
+.fsoc a:hover{background:var(--pk);color:#fff}
+.flinks h4{color:#fff;font-size:15px;font-weight:700;margin-bottom:18px}
+.flinks ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.flinks a{color:rgba(255,255,255,0.5);font-size:13px;transition:.3s}
+.flinks a:hover{color:var(--pk);padding-left:4px}
+.fwa-box{background:rgba(255,255,255,0.05);border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,0.08)}
+.fwa-box p{color:rgba(255,255,255,0.5);font-size:13px;margin:10px 0 16px;line-height:1.7}
+.fwa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;padding:12px 20px;border-radius:50px;font-size:13px;font-weight:700;transition:.3s}
+.fwa-btn:hover{background:#1da851;transform:translateY(-2px)}
+.fbot{border-top:1px solid rgba(255,255,255,0.08);max-width:1100px;margin:0 auto;padding:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fbot p{color:rgba(255,255,255,0.35);font-size:12px}
+.fbot span{color:var(--pk)}
+.fpay{display:flex;gap:8px;align-items:center}
+.fpay-badge{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--dark);color:#fff;padding:14px 24px;border-radius:50px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.25);opacity:0;transition:.4s;z-index:9999;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast i{color:var(--pk);font-size:18px}
+
+/* ===== CART SIDEBAR ===== */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;opacity:0;pointer-events:none;transition:.3s}
+.cart-overlay.show{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;top:0;right:-420px;width:400px;max-width:95vw;height:100vh;background:#fff;z-index:600;transition:.4s;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,0.15)}
+.cart-sidebar.open{right:0}
+.cart-head{padding:20px 24px;border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-head h3{font-size:18px;font-weight:800;color:var(--dark)}
+.cart-close{width:36px;height:36px;background:var(--light);border:none;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s}
+.cart-close:hover{background:var(--pk);color:#fff}
+.cart-items{flex:1;overflow-y:auto;padding:20px 24px}
+.cart-empty{text-align:center;padding:60px 20px;color:#aaa}
+.cart-empty i{font-size:48px;color:#f0e0e6;margin-bottom:16px;display:block}
+.cart-empty p{font-size:14px}
+.citem{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.citem-img{width:64px;height:64px;border-radius:12px;overflow:hidden;flex-shrink:0}
+.citem-img img{width:100%;height:100%;object-fit:cover}
+.citem-info{flex:1}
+.citem-info h4{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.citem-info p{font-size:12px;color:var(--pk);font-weight:700}
+.citem-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:.3s}
+.qty-btn:hover{background:var(--pk);color:#fff;border-color:var(--pk)}
+.qty-num{font-size:14px;font-weight:700;color:var(--dark);min-width:20px;text-align:center}
+.citem-del{background:none;border:none;color:#ddd;font-size:16px;cursor:pointer;transition:.3s;padding:4px}
+.citem-del:hover{color:var(--pk)}
+.cart-foot{padding:20px 24px;border-top:2px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:16px}
+.cart-total span{font-size:14px;color:#666}
+.cart-total strong{font-size:20px;font-weight:900;color:var(--pk)}
+.cart-checkout{width:100%;padding:14px;background:var(--pk);color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:.3s;font-family:inherit}
+.cart-checkout:hover{background:var(--pk2);transform:translateY(-2px)}
+
+/* ===== FLOATING BUTTONS ===== */
+.floating-wa{position:fixed;bottom:96px;right:28px;width:54px;height:54px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 24px rgba(37,211,102,0.4);transition:.3s;z-index:400}
+.floating-wa:hover{background:#1da851;transform:translateY(-4px) scale(1.08)}
+.back-top{position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:var(--pk);color:#fff;border:none;border-radius:12px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(16px);transition:.3s;z-index:400;box-shadow:0 6px 20px rgba(233,30,99,0.35)}
+.back-top.show{opacity:1;transform:translateY(0)}
+.back-top:hover{background:var(--pk2);transform:translateY(-3px)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .grid4,.fs-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .steps-grid::before{display:none}
+}
+@media(max-width:768px){
+  nav .nsearch{display:none}
+  .hw{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .hero-stats{flex-wrap:wrap;gap:16px}
+  .grid4,.fs-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .testi-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid::before{display:none}
+  .promo-banners{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .fbot{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .grid4,.fs-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .hbtns{flex-direction:column}
+  .steps-grid{grid-template-columns:1fr}
+  .nnav{display:none}
+}
+</style>
+
+<!-- TOAST -->
+<div id="toast" class="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3><i class="fas fa-shopping-cart" style="color:var(--pk);margin-right:8px"></i>Keranjang Belanja</h3>
+    <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Keranjang masih kosong.<br/>Yuk, mulai belanja!</p>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total Belanja</span><strong id="cartTotal">Rp 0</strong></div>
+    <button class="cart-checkout" onclick="checkout()"><i class="fas fa-whatsapp" style="font-family:'Font Awesome 6 Brands'"></i> &nbsp;Checkout via WhatsApp</button>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">🎉 Gratis Ongkir untuk pembelian di atas Rp 200.000! <span>Kode: GRATIS</span></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nw">
+    <div class="logo"><a href="index.html"><img src="logo.svg" alt="DakayaII" style="height:36px;object-fit:contain;vertical-align:middle"/></a></div>
+    <div class="nsearch">
+      <input type="text" placeholder="Cari produk..." id="searchInput" onkeyup="filterSearch()"/>
+      <button><i class="fas fa-search"></i></button>
+    </div>
+    <ul class="nnav">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#flashsale">Flash Sale</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button class="ncart" id="cartBtn" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i> Keranjang
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="beranda">
+  <div class="hw">
+    <div>
+      <p class="htag"><i class="fas fa-store"></i> &nbsp;Toko Online Profesional</p>
+      <h1>Belanja <span>Mudah & Aman</span><br/>Langsung dari HP Anda</h1>
+      <p>Temukan ribuan produk berkualitas dengan harga terbaik. Pengiriman cepat ke seluruh Indonesia dengan jaminan uang kembali.</p>
+      <div class="hbtns">
+        <button class="btn btn-pk" onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-shopping-bag"></i> Belanja Sekarang
+        </button>
+        <button class="btn btn-out" onclick="document.getElementById('flashsale').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-bolt"></i> Flash Sale
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat-item"><h3>10rb+</h3><p>Produk</p></div>
+        <div class="hstat-item" style="border-left:1px solid rgba(0,0,0,0.1);padding-left:24px"><h3>5rb+</h3><p>Pembeli</p></div>
+        <div class="hstat-item" style="border-left:1px solid rgba(0,0,0,0.1);padding-left:24px"><h3>4.9⭐</h3><p>Rating</p></div>
+      </div>
+    </div>
+    <div class="hero-img-box">
+      <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=700&h=400&fit=crop&q=80" alt="Belanja Online"/>
+      <div class="hero-badge-float">
+        <i class="fas fa-shield-alt"></i>
+        <div><strong>100% Aman</strong><span>Garansi Uang Kembali</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KATEGORI -->
+<div class="section">
+  <div class="sw">
+    <div class="sec-hd">
+      <p class="stag">Belanja per Kategori</p>
+      <h2>Semua <span>Kategori</span> Ada</h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card active" onclick="filterCat(this,'semua')">
+        <div class="cat-ic" style="background:rgba(233,30,99,0.1)">🛍️</div>
+        <h4>Semua</h4><p>12 produk</p>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'fashion')">
+        <div class="cat-ic" style="background:rgba(233,30,99,0.1)">👗</div>
+        <h4>Fashion</h4><p>4 produk</p>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'kesehatan')">
+        <div class="cat-ic" style="background:rgba(76,175,80,0.1)">💊</div>
+        <h4>Kesehatan</h4><p>3 produk</p>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'kuliner')">
+        <div class="cat-ic" style="background:rgba(255,152,0,0.1)">☕</div>
+        <h4>Kuliner</h4><p>3 produk</p>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'kerajinan')">
+        <div class="cat-ic" style="background:rgba(156,39,176,0.1)">🎨</div>
+        <h4>Kerajinan</h4><p>4 produk</p>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'elektronik')">
+        <div class="cat-ic" style="background:rgba(33,150,243,0.1)">📱</div>
+        <h4>Elektronik</h4><p>2 produk</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<div class="section bg-light" id="produk">
+  <div class="sw">
+    <div class="sec-hd">
+      <p class="stag">Produk Terbaru</p>
+      <h2>Pilihan <span>Terbaik</span> Untuk Anda</h2>
+      <p>Produk berkualitas dengan harga terjangkau, langsung dari Papua</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterTab(this,'semua')">Semua</button>
+      <button class="ftab" onclick="filterTab(this,'terbaru')">Terbaru</button>
+      <button class="ftab" onclick="filterTab(this,'terlaris')">Terlaris</button>
+      <button class="ftab" onclick="filterTab(this,'termurah')">Termurah</button>
+      <button class="ftab" onclick="filterTab(this,'promo')">Promo</button>
+    </div>
+    <div class="grid4" id="produkGrid">
+
+      <div class="pcard" data-cat="fashion" data-tag="terbaru terlaris">
+        <span class="pbadge-new">Terbaru</span>
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&h=200&fit=crop&q=80" alt="Baju Batik"/></div>
+        <div class="pinfo">
+          <span class="ptag">Fashion</span>
+          <h4>Baju Batik Premium Papua</h4>
+          <p>Bahan premium, nyaman & awet</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(48)</span></div>
+          <div class="pprices"><span class="pprice">Rp 185.000</span><span class="pold">Rp 250.000</span><span class="pdiscount">-26%</span></div>
+          <button class="abtn" onclick="addCart('Baju Batik Premium Papua','https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=100&h=100&fit=crop',185000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="kesehatan" data-tag="terlaris promo">
+        <span class="pbadge-sale">Promo</span>
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=200&fit=crop&q=80" alt="Minyak Herbal"/></div>
+        <div class="pinfo">
+          <span class="ptag">Kesehatan</span>
+          <h4>Minyak Herbal Alami Papua</h4>
+          <p>100% bahan alami, berkhasiat</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(32)</span></div>
+          <div class="pprices"><span class="pprice">Rp 95.000</span><span class="pold">Rp 130.000</span><span class="pdiscount">-27%</span></div>
+          <button class="abtn" onclick="addCart('Minyak Herbal Alami Papua','https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=100&h=100&fit=crop',95000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="kuliner" data-tag="terlaris">
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=200&fit=crop&q=80" alt="Kopi Papua"/></div>
+        <div class="pinfo">
+          <span class="ptag">Kuliner</span>
+          <h4>Kopi Arabika Papua Premium</h4>
+          <p>Cita rasa khas pegunungan Papua</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(67)</span></div>
+          <div class="pprices"><span class="pprice">Rp 75.000</span><span class="pold">Rp 100.000</span><span class="pdiscount">-25%</span></div>
+          <button class="abtn" onclick="addCart('Kopi Arabika Papua Premium','https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=100&h=100&fit=crop',75000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="kerajinan" data-tag="terbaru">
+        <span class="pbadge-new">Terbaru</span>
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400&h=200&fit=crop&q=80" alt="Gelang Noken"/></div>
+        <div class="pinfo">
+          <span class="ptag">Kerajinan</span>
+          <h4>Gelang Noken Asli Papua</h4>
+          <p>Kerajinan tangan khas Papua</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(24)</span></div>
+          <div class="pprices"><span class="pprice">Rp 55.000</span><span class="pold">Rp 80.000</span><span class="pdiscount">-31%</span></div>
+          <button class="abtn" onclick="addCart('Gelang Noken Asli Papua','https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=100&h=100&fit=crop',55000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="fashion" data-tag="promo termurah">
+        <span class="pbadge-sale">Sale</span>
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=200&fit=crop&q=80" alt="Tas Noken"/></div>
+        <div class="pinfo">
+          <span class="ptag">Fashion</span>
+          <h4>Tas Noken Rajut Tradisional</h4>
+          <p>Tas unik khas Papua, kuat & stylish</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(19)</span></div>
+          <div class="pprices"><span class="pprice">Rp 120.000</span><span class="pold">Rp 175.000</span><span class="pdiscount">-31%</span></div>
+          <button class="abtn" onclick="addCart('Tas Noken Rajut Tradisional','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop',120000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="kesehatan" data-tag="terbaru">
+        <span class="pbadge-new">Baru</span>
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=400&h=200&fit=crop&q=80" alt="Teh Herbal"/></div>
+        <div class="pinfo">
+          <span class="ptag">Kesehatan</span>
+          <h4>Teh Herbal Kulit Kayu Manis</h4>
+          <p>Minuman sehat, antioksidan tinggi</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(41)</span></div>
+          <div class="pprices"><span class="pprice">Rp 45.000</span><span class="pold">Rp 60.000</span><span class="pdiscount">-25%</span></div>
+          <button class="abtn" onclick="addCart('Teh Herbal Kulit Kayu Manis','https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=100&h=100&fit=crop',45000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="kuliner" data-tag="termurah">
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=400&h=200&fit=crop&q=80" alt="Sambal Papua"/></div>
+        <div class="pinfo">
+          <span class="ptag">Kuliner</span>
+          <h4>Sambal Cabe Merah Papua</h4>
+          <p>Pedas nikmat, resep asli Papua</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(55)</span></div>
+          <div class="pprices"><span class="pprice">Rp 35.000</span><span class="pold">Rp 50.000</span><span class="pdiscount">-30%</span></div>
+          <button class="abtn" onclick="addCart('Sambal Cabe Merah Papua','https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=100&h=100&fit=crop',35000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+      <div class="pcard" data-cat="kerajinan" data-tag="terlaris">
+        <button class="pwish" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1567225557594-88d73e55f2cb?w=400&h=200&fit=crop&q=80" alt="Ukiran Papua"/></div>
+        <div class="pinfo">
+          <span class="ptag">Kerajinan</span>
+          <h4>Ukiran Kayu Papua Motif Asmat</h4>
+          <p>Seni ukir khas Papua, koleksi eksklusif</p>
+          <div class="prating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(13)</span></div>
+          <div class="pprices"><span class="pprice">Rp 350.000</span><span class="pold">Rp 500.000</span><span class="pdiscount">-30%</span></div>
+          <button class="abtn" onclick="addCart('Ukiran Kayu Papua Motif Asmat','https://images.unsplash.com/photo-1573408301185-9519f94816f7?w=100&h=100&fit=crop',350000)"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="show-more-wrap">
+      <button class="btn-more" id="loadMoreBtn" onclick="loadMore()"><i class="fas fa-th-large"></i> Lihat Semua Produk</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLASH SALE -->
+<div class="flashsale" id="flashsale">
+  <div class="sw">
+    <div class="fs-head">
+      <div class="fs-title">
+        <h2>⚡ Flash <span>Sale</span></h2>
+        <span class="fs-badge">LIMITED!</span>
+      </div>
+      <div class="fs-timer">
+        <p>Berakhir dalam:</p>
+        <div class="timer-box" id="t-h">02</div>
+        <span class="timer-sep">:</span>
+        <div class="timer-box" id="t-m">45</div>
+        <span class="timer-sep">:</span>
+        <div class="timer-box" id="t-s">30</div>
+      </div>
+    </div>
+    <div class="fs-grid">
+      <div class="fs-card">
+        <div class="fs-img"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=200&fit=crop&q=80" alt="Jam Tangan"/></div>
+        <div class="fs-info">
+          <h4>Jam Tangan Casual Pria</h4>
+          <div class="fs-bar-wrap"><div class="fs-bar" style="width:72%"></div></div>
+          <div class="fs-prices"><span class="fs-price">Rp 199.000</span><span class="fs-old">Rp 450.000</span></div>
+          <p class="fs-sold">🔥 72% terjual</p>
+          <button class="fs-abtn" onclick="addCart('Jam Tangan Casual Pria','https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop',199000)"><i class="fas fa-bolt"></i> Beli Sekarang</button>
+        </div>
+      </div>
+      <div class="fs-card">
+        <div class="fs-img"><img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=200&fit=crop&q=80" alt="Headphone"/></div>
+        <div class="fs-info">
+          <h4>Headphone Wireless Bluetooth</h4>
+          <div class="fs-bar-wrap"><div class="fs-bar" style="width:85%"></div></div>
+          <div class="fs-prices"><span class="fs-price">Rp 149.000</span><span class="fs-old">Rp 350.000</span></div>
+          <p class="fs-sold">🔥 85% terjual</p>
+          <button class="fs-abtn" onclick="addCart('Headphone Wireless Bluetooth','https://images.unsplash.com/photo-1484704849700-f032a568e944?w=100&h=100&fit=crop',149000)"><i class="fas fa-bolt"></i> Beli Sekarang</button>
+        </div>
+      </div>
+      <div class="fs-card">
+        <div class="fs-img"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&h=200&fit=crop&q=80" alt="Sepatu"/></div>
+        <div class="fs-info">
+          <h4>Sepatu Sneakers Kekinian</h4>
+          <div class="fs-bar-wrap"><div class="fs-bar" style="width:60%"></div></div>
+          <div class="fs-prices"><span class="fs-price">Rp 249.000</span><span class="fs-old">Rp 500.000</span></div>
+          <p class="fs-sold">🔥 60% terjual</p>
+          <button class="fs-abtn" onclick="addCart('Sepatu Sneakers Kekinian','https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=100&h=100&fit=crop',249000)"><i class="fas fa-bolt"></i> Beli Sekarang</button>
+        </div>
+      </div>
+      <div class="fs-card">
+        <div class="fs-img"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=200&fit=crop&q=80" alt="Tas Kulit"/></div>
+        <div class="fs-info">
+          <h4>Tas Kulit Premium Wanita</h4>
+          <div class="fs-bar-wrap"><div class="fs-bar" style="width:45%"></div></div>
+          <div class="fs-prices"><span class="fs-price">Rp 329.000</span><span class="fs-old">Rp 750.000</span></div>
+          <p class="fs-sold">🔥 45% terjual</p>
+          <button class="fs-abtn" onclick="addCart('Tas Kulit Premium Wanita','https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=100&h=100&fit=crop',329000)"><i class="fas fa-bolt"></i> Beli Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BANNERS -->
+<div class="section">
+  <div class="sw">
+    <div class="promo-banners">
+      <div class="pbanner pb1">
+        <div class="pb-content">
+          <h3>Diskon 30%<br/>Produk Fashion</h3>
+          <p>Koleksi terbaru Papua<br/>dengan harga spesial</p>
+          <button class="btn-sm" onclick="filterTab(document.querySelector('.ftab'),'promo')"><i class="fas fa-tag"></i> Belanja Sekarang</button>
+        </div>
+        <div class="pb-deco"><i class="fas fa-tshirt"></i></div>
+      </div>
+      <div class="pbanner pb2">
+        <div class="pb-content">
+          <h3>Gratis Ongkir<br/>Min. Rp 200.000</h3>
+          <p>Ke seluruh Indonesia<br/>berlaku hari ini saja!</p>
+          <button class="btn-sm" onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})"><i class="fas fa-truck"></i> Belanja Sekarang</button>
+        </div>
+        <div class="pb-deco"><i class="fas fa-truck"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARA BELANJA -->
+<div class="section bg-light">
+  <div class="sw">
+    <div class="sec-hd">
+      <p class="stag">Panduan Belanja</p>
+      <h2>Cara Belanja di <span>DakayaIIShop</span></h2>
+      <p>Belanja online mudah hanya dalam 4 langkah sederhana</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <i class="fas fa-search" style="font-size:28px;color:var(--pk);margin-bottom:14px;display:block"></i>
+        <h4>Pilih Produk</h4>
+        <p>Temukan produk yang kamu inginkan. Gunakan filter untuk pencarian lebih mudah.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <i class="fas fa-cart-plus" style="font-size:28px;color:var(--pk);margin-bottom:14px;display:block"></i>
+        <h4>Tambah Keranjang</h4>
+        <p>Klik tombol "Tambah ke Keranjang" dan pilih jumlah yang kamu butuhkan.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <i class="fab fa-whatsapp" style="font-size:28px;color:var(--pk);margin-bottom:14px;display:block"></i>
+        <h4>Checkout via WA</h4>
+        <p>Klik Checkout dan pesananmu langsung dikirim ke WhatsApp kami untuk konfirmasi.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <i class="fas fa-truck" style="font-size:28px;color:var(--pk);margin-bottom:14px;display:block"></i>
+        <h4>Terima Pesanan</h4>
+        <p>Setelah pembayaran dikonfirmasi, produk dikirim ke alamat kamu dengan cepat.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<div class="section">
+  <div class="sw">
+    <div class="sec-hd">
+      <p class="stag">Ulasan Pembeli</p>
+      <h2>Apa Kata <span>Pelanggan</span> Kami?</h2>
+      <p>Ribuan pembeli sudah puas belanja di DakayaIIShop</p>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard">
+        <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Produk asli Papua berkualitas tinggi! Baju batiknya bagus banget, bahan enak dipakai. Pengiriman juga cepat, 2 hari sampai di Timika. Recommended!"</p>
+        <div class="tauthor">
+          <div class="tavatar ta1">N</div>
+          <div><h4>Niko Kadepa</h4><span><i class="fas fa-map-marker-alt"></i> Timika, Papua Tengah <span class="tverified">✓ Terverifikasi</span></span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Kopi Arabika Papua-nya enak banget! Aroma khas, rasa bold tapi smooth. Sudah pesan 3 kali dan selalu puas. Harga juga wajar untuk kualitas seperti ini."</p>
+        <div class="tauthor">
+          <div class="tavatar ta2">M</div>
+          <div><h4>Maria Tekege</h4><span><i class="fas fa-map-marker-alt"></i> Nabire, Papua Tengah <span class="tverified">✓ Terverifikasi</span></span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Tas noken aslinya cantik! Unik dan kuat. Saya sudah belanja 5x di sini, selalu puas. Respon penjual juga cepat dan ramah. Toko terpercaya!"</p>
+        <div class="tauthor">
+          <div class="tavatar ta3">Y</div>
+          <div><h4>Yohana Mote</h4><span><i class="fas fa-map-marker-alt"></i> Jayapura, Papua <span class="tverified">✓ Terverifikasi</span></span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Ukiran kayunya luar biasa! Detail dan halus. Saya beli sebagai oleh-oleh dan semua orang suka. Sangat mencerminkan budaya Papua yang kaya."</p>
+        <div class="tauthor">
+          <div class="tavatar ta4">D</div>
+          <div><h4>Dodi Wanimbo</h4><span><i class="fas fa-map-marker-alt"></i> Wamena, Papua Pegunungan <span class="tverified">✓ Terverifikasi</span></span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p>"Flash sale-nya worth it banget! Dapat headphone bagus dengan harga murah. Kondisi mulus sesuai deskripsi. Packaging juga aman, tidak ada kerusakan."</p>
+        <div class="tauthor">
+          <div class="tavatar ta5">R</div>
+          <div><h4>Rama Pigome</h4><span><i class="fas fa-map-marker-alt"></i> Manokwari, Papua Barat <span class="tverified">✓ Terverifikasi</span></span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Minyak herbalnya manjur! Buat pegal-pegal langsung mendingan. Bahan 100% alami terbukti. Sudah langganan di sini sejak setahun lalu. Terpercaya!"</p>
+        <div class="tauthor">
+          <div class="tavatar ta6">S</div>
+          <div><h4>Siti Kambu</h4><span><i class="fas fa-map-marker-alt"></i> Enarotali, Papua Tengah <span class="tverified">✓ Terverifikasi</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KEUNGGULAN -->
+<div class="section bg-light" id="fitur">
+  <div class="sw">
+    <div class="sec-hd">
+      <p class="stag">Keunggulan Kami</p>
+      <h2>Kenapa Belanja di <span>DakayaIIShop?</span></h2>
+      <p>Kami berkomitmen memberikan pengalaman belanja terbaik</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div class="tcard" style="text-align:center">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--pk),var(--pk2));border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;margin:0 auto 16px;box-shadow:0 8px 20px rgba(233,30,99,0.3)"><i class="fas fa-shield-alt"></i></div>
+        <h3 style="font-size:16px;font-weight:800;color:var(--dark);margin-bottom:8px">Pembayaran 100% Aman</h3>
+        <p style="font-size:13px;color:#aaa;line-height:1.6">Transaksi terlindungi dengan sistem keamanan berlapis & enkripsi SSL.</p>
+      </div>
+      <div class="tcard" style="text-align:center">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#2196f3,#0d47a1);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;margin:0 auto 16px;box-shadow:0 8px 20px rgba(33,150,243,0.3)"><i class="fas fa-truck"></i></div>
+        <h3 style="font-size:16px;font-weight:800;color:var(--dark);margin-bottom:8px">Pengiriman Super Cepat</h3>
+        <p style="font-size:13px;color:#aaa;line-height:1.6">Kirim ke seluruh Indonesia 1–3 hari kerja menggunakan kurir terpercaya.</p>
+      </div>
+      <div class="tcard" style="text-align:center">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#4caf50,#1b5e20);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;margin:0 auto 16px;box-shadow:0 8px 20px rgba(76,175,80,0.3)"><i class="fas fa-undo-alt"></i></div>
+        <h3 style="font-size:16px;font-weight:800;color:var(--dark);margin-bottom:8px">Garansi 7 Hari</h3>
+        <p style="font-size:13px;color:#aaa;line-height:1.6">Tidak puas? Kembalikan produk dalam 7 hari, uang dikembalikan penuh.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" id="kontak">
+  <h2>Dapatkan Promo Eksklusif!</h2>
+  <p>Daftar sekarang dan dapatkan diskon 20% untuk pembelian pertama Anda</p>
+  <div class="nl-form">
+    <input type="email" id="nlEmail" placeholder="Masukkan email Anda..." />
+    <button onclick="subscribeNewsletter()"><i class="fas fa-paper-plane"></i> Daftar</button>
+  </div>
+  <p class="nl-note">🔒 Kami tidak akan mengirim spam. Bisa unsubscribe kapan saja.</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="fbrand">
+      <div class="logo" style="font-size:24px"><a href="index.html"><img src="logo.svg" alt="DakayaII" style="height:36px;object-fit:contain;vertical-align:middle"/></a></div>
+      <p>Toko online terpercaya produk-produk berkualitas dari Papua dan seluruh Indonesia. Belanja mudah, harga bersahabat, pengiriman cepat.</p>
+      <div class="fsoc">
+        <a href="https://wa.me/6281252851561" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/reel/DZqXQPyT7uU/?igsh=M3drc3E4ajBuY3o0" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/p/1E9zhae7pJ/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://vt.tiktok.com/ZSQgdK7Up/" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="flinks">
+      <h4>Belanja</h4>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#produk">Semua Produk</a></li>
+        <li><a href="#flashsale">Flash Sale</a></li>
+        <li><a href="#fitur">Keunggulan</a></li>
+      </ul>
+    </div>
+    <div class="flinks">
+      <h4>Bantuan</h4>
+      <ul>
+        <li><a href="index.html#contact">Cara Pemesanan</a></li>
+        <li><a href="index.html#contact">Cara Pembayaran</a></li>
+        <li><a href="index.html#contact">Pengembalian Barang</a></li>
+        <li><a href="index.html#contact">FAQ</a></li>
+        <li><a href="index.html#contact">Hubungi Kami</a></li>
+      </ul>
+    </div>
+    <div class="flinks">
+      <h4>Hubungi Kami</h4>
+      <div class="fwa-box">
+        <p>Ada pertanyaan atau mau pesan langsung? Chat kami via WhatsApp, respon cepat!</p>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <i class="fas fa-phone" style="color:var(--pk);font-size:12px"></i>
+          <span style="color:rgba(255,255,255,0.6);font-size:13px">0812 5285 1561</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <i class="fas fa-envelope" style="color:var(--pk);font-size:12px"></i>
+          <span style="color:rgba(255,255,255,0.6);font-size:13px">agabunai96@gmail.com</span>
+        </div>
+        <a href="https://wa.me/6281252851561?text=Halo%20DakayaIIShop%2C%20saya%20mau%20pesan" target="_blank" class="fwa-btn">
+          <i class="fab fa-whatsapp"></i> Chat WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>&copy; 2026 <span>DakayaIIShop</span> – Toko Online Demo oleh DakayaII | Hak Cipta Dilindungi.</p>
+    <div class="fpay">
+      <span class="fpay-badge">Transfer Bank</span>
+      <span class="fpay-badge">DANA</span>
+      <span class="fpay-badge">GoPay</span>
+      <span class="fpay-badge">OVO</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/6281252851561?text=Halo%20DakayaIIShop%2C%20saya%20mau%20pesan" target="_blank" class="floating-wa" title="Chat WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ke atas">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+// ===== STATE =====
+let cartItems = [];
+let timerH = 2, timerM = 45, timerS = 30;
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== CART =====
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('show');
+}
+
+function addCart(name, img, price) {
+  const existing = cartItems.find(i => i.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cartItems.push({ name, img, price, qty: 1 });
+  }
+  renderCart();
+  showToast(name + ' ditambahkan ke keranjang!');
+}
+
+function removeCart(index) {
+  cartItems.splice(index, 1);
+  renderCart();
+}
+
+function changeQty(index, delta) {
+  cartItems[index].qty += delta;
+  if (cartItems[index].qty <= 0) cartItems.splice(index, 1);
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const empty = document.getElementById('cartEmpty');
+  const badge = document.getElementById('cartBadge');
+  const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cartItems.reduce((s, i) => s + i.qty, 0);
+
+  badge.textContent = count;
+  document.getElementById('cartTotal').textContent = 'Rp ' + total.toLocaleString('id-ID');
+
+  if (cartItems.length === 0) {
+    empty.style.display = 'block';
+    const items = container.querySelectorAll('.citem');
+    items.forEach(el => el.remove());
+    return;
+  }
+  empty.style.display = 'none';
+
+  const items = container.querySelectorAll('.citem');
+  items.forEach(el => el.remove());
+
+  cartItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'citem';
+    div.innerHTML = `
+      <div class="citem-img"><img src="${item.img}" alt="${item.name}"/></div>
+      <div class="citem-info">
+        <h4>${item.name}</h4>
+        <p>Rp ${item.price.toLocaleString('id-ID')}</p>
+        <div class="citem-qty">
+          <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+          <button class="citem-del" onclick="removeCart(${i})"><i class="fas fa-trash-alt"></i></button>
+        </div>
+      </div>`;
+    container.insertBefore(div, empty);
+  });
+}
+
+function checkout() {
+  if (cartItems.length === 0) { showToast('Keranjang masih kosong!'); return; }
+  const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
+  let msg = 'Halo DakayaIIShop, saya mau order:%0A%0A';
+  cartItems.forEach(i => {
+    msg += `• ${i.name} (${i.qty}x) - Rp ${(i.price * i.qty).toLocaleString('id-ID')}%0A`;
+  });
+  msg += `%0ATotal: Rp ${total.toLocaleString('id-ID')}%0A%0AMohon konfirmasinya. Terima kasih!`;
+  window.open('https://wa.me/6281252851561?text=' + msg, '_blank');
+}
+
+// ===== WISHLIST =====
+function toggleWish(btn) {
+  btn.classList.toggle('liked');
+  const icon = btn.querySelector('i');
+  if (btn.classList.contains('liked')) {
+    icon.className = 'fas fa-heart';
+    showToast('Ditambahkan ke wishlist ❤️');
+  } else {
+    icon.className = 'far fa-heart';
+  }
+}
+
+// ===== FILTER TABS =====
+function filterTab(btn, type) {
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('#produkGrid .pcard');
+  cards.forEach(card => {
+    const tags = card.dataset.tag || '';
+    card.style.display = (type === 'semua' || tags.includes(type)) ? 'block' : 'none';
+  });
+}
+
+// ===== FILTER KATEGORI =====
+function filterCat(el, cat) {
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const cards = document.querySelectorAll('#produkGrid .pcard');
+  cards.forEach(card => {
+    card.style.display = (cat === 'semua' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ===== SEARCH =====
+function filterSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('#produkGrid .pcard').forEach(card => {
+    const name = card.querySelector('h4').textContent.toLowerCase();
+    card.style.display = name.includes(q) ? 'block' : 'none';
+  });
+}
+
+// ===== LOAD MORE =====
+function loadMore() {
+  showToast('Menampilkan semua produk...');
+  document.querySelectorAll('#produkGrid .pcard').forEach(c => c.style.display = 'block');
+  document.getElementById('loadMoreBtn').textContent = '✓ Semua Produk Ditampilkan';
+  document.getElementById('loadMoreBtn').disabled = true;
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!email || !email.includes('@')) { showToast('Masukkan email yang valid!'); return; }
+  document.getElementById('nlEmail').value = '';
+  showToast('🎉 Selamat! Kode diskon 20% dikirim ke ' + email);
+}
+
+// ===== TIMER =====
+function updateTimer() {
+  timerS--;
+  if (timerS < 0) { timerS = 59; timerM--; }
+  if (timerM < 0) { timerM = 59; timerH--; }
+  if (timerH < 0) { timerH = 2; timerM = 59; timerS = 59; }
+  document.getElementById('t-h').textContent = String(timerH).padStart(2,'0');
+  document.getElementById('t-m').textContent = String(timerM).padStart(2,'0');
+  document.getElementById('t-s').textContent = String(timerS).padStart(2,'0');
+}
+setInterval(updateTimer, 1000);
+
+// ===== BACK TO TOP =====
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backTop');
+  if (window.scrollY > 400) btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+
+// ===== NAV ACTIVE =====
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.boxShadow = window.scrollY > 60 ? '0 4px 20px rgba(233,30,99,0.15)' : '0 2px 12px rgba(233,30,99,0.08)';
+});
+</script>
+</body>
+</html>
+

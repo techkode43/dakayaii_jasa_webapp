@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SiDakayaII – Sistem Informasi Demo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0f1117;color:#e2e8f0;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+:root{--blue:#3b82f6;--green:#22c55e;--yellow:#f59e0b;--red:#ef4444;--purple:#a855f7;--dark:#0f1117;--card:#1e2130;--border:rgba(255,255,255,0.07);--text:#94a3b8}
+.sidebar{position:fixed;top:0;left:0;width:220px;height:100vh;background:#161927;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.sb-logo h2{font-size:16px;font-weight:800;color:#fff}.sb-logo h2 span{color:var(--blue)}
+.sb-logo p{font-size:10px;color:var(--text);margin-top:2px}
+.sb-menu{flex:1;padding:16px 12px;overflow-y:auto}
+.sb-section{font-size:10px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:8px;margin-top:16px}
+.sb-section:first-child{margin-top:0}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;transition:.2s;margin-bottom:2px;position:relative;user-select:none}
+.sb-item:hover{background:rgba(255,255,255,0.06);color:#fff}
+.sb-item.active{background:rgba(59,130,246,0.15);color:var(--blue)}
+.sb-item.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;background:var(--blue);border-radius:0 3px 3px 0}
+.sb-item i{width:16px;text-align:center;font-size:14px}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:50px}
+.sb-user{padding:16px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.sb-user-info h4{font-size:12px;font-weight:700;color:#fff}
+.sb-user-info p{font-size:10px;color:var(--text)}
+.main{margin-left:220px;min-height:100vh}
+.topbar{background:#161927;border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar h3{font-size:16px;font-weight:700;color:#fff}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.tb-search{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;color:#fff;outline:none;width:200px;font-family:inherit}
+.tb-search::placeholder{color:var(--text)}
+.tb-btn{width:36px;height:36px;background:rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:14px;color:var(--text);border:none;transition:.2s}
+.tb-btn:hover{background:rgba(255,255,255,0.12);color:#fff}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid #161927}
+.tb-avatar{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),#1d4ed8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;cursor:pointer}
+.content{padding:24px 28px;display:none}
+.content.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--border)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-head h4{font-size:14px;font-weight:700;color:#fff}
+.cbadge{font-size:10px;font-weight:700;padding:4px 10px;border-radius:50px}
+.cb-green{background:rgba(34,197,94,0.12);color:var(--green)}
+.cb-blue{background:rgba(59,130,246,0.12);color:var(--blue)}
+.cb-yellow{background:rgba(245,158,11,0.12);color:var(--yellow)}
+.cb-red{background:rgba(239,68,68,0.12);color:var(--red)}
+.cb-purple{background:rgba(168,85,247,0.12);color:var(--purple)}
+</style>
+</head>
+<body>
+
+<style>
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.stat-card{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--border);position:relative;overflow:hidden;transition:.2s;cursor:default}
+.stat-card:hover{border-color:rgba(59,130,246,0.3);transform:translateY(-2px)}
+.stat-label{font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.stat-val{font-size:26px;font-weight:900;color:#fff;line-height:1;margin-bottom:8px}
+.stat-change{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:50px}
+.up{background:rgba(34,197,94,0.12);color:var(--green)}
+.down{background:rgba(239,68,68,0.12);color:var(--red)}
+.stat-icon{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.si1{background:rgba(59,130,246,0.15);color:var(--blue)}
+.si2{background:rgba(34,197,94,0.15);color:var(--green)}
+.si3{background:rgba(245,158,11,0.15);color:var(--yellow)}
+.si4{background:rgba(168,85,247,0.15);color:var(--purple)}
+/* CHART BARS */
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:140px;padding-bottom:8px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.bar{width:100%;border-radius:6px 6px 0 0;transition:.3s;cursor:pointer;min-height:4px}
+.bar:hover{filter:brightness(1.3)}
+.bar-lbl{font-size:9px;color:var(--text);font-weight:600;white-space:nowrap}
+/* DONUT */
+.donut-wrap{position:relative;width:140px;height:140px;margin:0 auto 16px}
+.donut-svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center h3{font-size:22px;font-weight:900;color:#fff}
+.donut-center p{font-size:10px;color:var(--text)}
+.legend{display:flex;flex-direction:column;gap:8px}
+.leg-item{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-right:8px}
+.leg-label{color:var(--text);flex:1;display:flex;align-items:center}
+.leg-val{color:#fff;font-weight:700}
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:10px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#cbd5e1}
+tr:hover td{background:rgba(255,255,255,0.03)}
+.td-info{display:flex;align-items:center;gap:10px}
+.td-av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.td-name{font-weight:600;color:#fff;font-size:12px;display:block}
+.td-sub{font-size:10px;color:var(--text)}
+.status{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:50px}
+.s-green{background:rgba(34,197,94,0.12);color:var(--green)}
+.s-yellow{background:rgba(245,158,11,0.12);color:var(--yellow)}
+.s-red{background:rgba(239,68,68,0.12);color:var(--red)}
+.s-blue{background:rgba(59,130,246,0.12);color:var(--blue)}
+.s-purple{background:rgba(168,85,247,0.12);color:var(--purple)}
+/* ACTIVITY */
+.act-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.act-item:last-child{border-bottom:none}
+.act-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.act-info h5{font-size:12px;font-weight:600;color:#fff;margin-bottom:3px}
+.act-info p{font-size:11px;color:var(--text)}
+.act-time{font-size:10px;color:var(--text);margin-left:auto;white-space:nowrap;padding-left:8px}
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:11px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:13px;color:#fff;outline:none;font-family:inherit;transition:.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);background:rgba(59,130,246,0.08)}
+.form-group select option{background:#1e2130;color:#fff}
+.form-group textarea{resize:vertical;min-height:80px}
+.btn-submit{padding:12px 28px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-submit:hover{background:#2563eb;transform:translateY(-1px)}
+.btn-danger{background:var(--red)}
+.btn-danger:hover{background:#dc2626}
+.btn-success{background:var(--green)}
+.btn-success:hover{background:#16a34a}
+/* PROGRESS */
+.prog-bar{height:6px;background:rgba(255,255,255,0.08);border-radius:50px;overflow:hidden;margin:8px 0}
+.prog-fill{height:100%;border-radius:50px;transition:width 1s ease}
+/* CARDS GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:24px}
+/* PAGE TITLE */
+.page-title{margin-bottom:24px}
+.page-title h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px}
+.page-title p{font-size:13px;color:var(--text)}
+/* USER CARDS */
+.user-card{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--border);display:flex;align-items:center;gap:16px;transition:.2s;cursor:pointer}
+.user-card:hover{border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.05)}
+.uc-av{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0}
+.uc-info h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.uc-info p{font-size:12px;color:var(--text)}
+.uc-info span{font-size:11px;font-weight:700;display:inline-block;margin-top:6px}
+/* NOTIF PANEL */
+.notif-item{display:flex;align-items:flex-start;gap:14px;padding:14px;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:10px;border:1px solid var(--border);cursor:pointer;transition:.2s}
+.notif-item:hover{background:rgba(59,130,246,0.07);border-color:rgba(59,130,246,0.2)}
+.notif-item.unread{border-left:3px solid var(--blue)}
+.ni-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ni-info h5{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px}
+.ni-info p{font-size:12px;color:var(--text);line-height:1.5}
+.ni-time{font-size:10px;color:var(--text);margin-left:auto;padding-left:8px;white-space:nowrap}
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:#1e2130;color:#fff;padding:13px 22px;border-radius:50px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);opacity:0;transition:.4s;z-index:9999;border:1px solid var(--border);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:800;opacity:0;pointer-events:none;transition:.3s;display:flex;align-items:center;justify-content:center}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal{background:#161927;border-radius:20px;padding:32px;width:500px;max-width:92vw;border:1px solid var(--border);transform:scale(.92);transition:.3s}
+.modal-overlay.show .modal{transform:scale(1)}
+.modal h3{font-size:18px;font-weight:800;color:#fff;margin-bottom:20px}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:rgba(255,255,255,0.08);border:none;border-radius:8px;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal{position:relative}
+</style>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- MODAL TAMBAH -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <h3 id="modalTitle">Tambah Data</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-logo">
+    <a href="index.html"><img src="logo.svg" alt="DakayaII" style="height:32px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:4px"/></a>
+    <p>Sistem Informasi v2.0</p>
+  </div>
+  <div class="sb-menu">
+    <p class="sb-section">Utama</p>
+    <div class="sb-item active" onclick="showPage('dashboard',this)"><i class="fas fa-th-large"></i> Dashboard</div>
+    <div class="sb-item" onclick="showPage('pengguna',this)"><i class="fas fa-users"></i> Data Pengguna <span class="sb-badge">5</span></div>
+    <div class="sb-item" onclick="showPage('produk',this)"><i class="fas fa-box"></i> Data Produk</div>
+    <div class="sb-item" onclick="showPage('laporan',this)"><i class="fas fa-file-invoice"></i> Laporan</div>
+    <p class="sb-section">Transaksi</p>
+    <div class="sb-item" onclick="showPage('pesanan',this)"><i class="fas fa-shopping-bag"></i> Pesanan <span class="sb-badge">12</span></div>
+    <div class="sb-item" onclick="showPage('pembayaran',this)"><i class="fas fa-credit-card"></i> Pembayaran</div>
+    <div class="sb-item" onclick="showPage('pengiriman',this)"><i class="fas fa-truck"></i> Pengiriman</div>
+    <p class="sb-section">Sistem</p>
+    <div class="sb-item" onclick="showPage('analitik',this)"><i class="fas fa-chart-line"></i> Analitik</div>
+    <div class="sb-item" onclick="showPage('pengaturan',this)"><i class="fas fa-cog"></i> Pengaturan</div>
+    <div class="sb-item" onclick="showPage('keamanan',this)"><i class="fas fa-shield-alt"></i> Keamanan</div>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar">A</div>
+    <div class="sb-user-info"><h4>Admin</h4><p>Super Admin</p></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <h3 id="pageTitle">Dashboard Utama</h3>
+    <div class="topbar-right">
+      <input class="tb-search" type="text" placeholder="🔍  Cari data..." oninput="handleSearch(this.value)"/>
+      <button class="tb-btn" onclick="showPage('pesanan',null)" title="Pesanan"><i class="fas fa-shopping-bag"></i></button>
+      <button class="tb-btn" onclick="showNotifPanel()" title="Notifikasi" style="position:relative"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="tb-avatar" onclick="showPage('pengaturan',null)" title="Profil">A</div>
+    </div>
+  </div>
+
+  <!-- PAGE: DASHBOARD -->
+  <div class="content active" id="page-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card" onclick="showPage('pesanan',null)" style="cursor:pointer">
+        <div class="stat-icon si1"><i class="fas fa-shopping-bag"></i></div>
+        <p class="stat-label">Total Pesanan</p>
+        <div class="stat-val" id="sv1">0</div>
+        <span class="stat-change up"><i class="fas fa-arrow-up"></i> +12% bulan ini</span>
+      </div>
+      <div class="stat-card" style="cursor:pointer" onclick="showPage('pembayaran',null)">
+        <div class="stat-icon si2"><i class="fas fa-money-bill-wave"></i></div>
+        <p class="stat-label">Total Pendapatan</p>
+        <div class="stat-val" id="sv2">0</div>
+        <span class="stat-change up"><i class="fas fa-arrow-up"></i> +8.5% bulan ini</span>
+      </div>
+      <div class="stat-card" style="cursor:pointer" onclick="showPage('pengguna',null)">
+        <div class="stat-icon si3"><i class="fas fa-users"></i></div>
+        <p class="stat-label">Total Pengguna</p>
+        <div class="stat-val" id="sv3">0</div>
+        <span class="stat-change up"><i class="fas fa-arrow-up"></i> +24 minggu ini</span>
+      </div>
+      <div class="stat-card" style="cursor:pointer" onclick="showPage('produk',null)">
+        <div class="stat-icon si4"><i class="fas fa-box"></i></div>
+        <p class="stat-label">Stok Produk</p>
+        <div class="stat-val" id="sv4">0</div>
+        <span class="stat-change down"><i class="fas fa-arrow-down"></i> −3 habis</span>
+      </div>
+    </div>
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="card">
+        <div class="card-head"><h4>Grafik Penjualan 2024</h4><span class="cbadge cb-green">↑ 23% vs 2023</span></div>
+        <div class="chart-bars">
+          <div class="bar-wrap"><div class="bar" style="height:55%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Jan: Rp 4.2jt"></div><span class="bar-lbl">Jan</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:70%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Feb: Rp 5.4jt"></div><span class="bar-lbl">Feb</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:45%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Mar: Rp 3.5jt"></div><span class="bar-lbl">Mar</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:80%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Apr: Rp 6.1jt"></div><span class="bar-lbl">Apr</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:65%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Mei: Rp 5.0jt"></div><span class="bar-lbl">Mei</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:90%;background:linear-gradient(180deg,#93c5fd,#3b82f6)" title="Jun: Rp 6.9jt"></div><span class="bar-lbl">Jun</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:75%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Jul: Rp 5.7jt"></div><span class="bar-lbl">Jul</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:85%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Ags: Rp 6.5jt"></div><span class="bar-lbl">Ags</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:60%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Sep: Rp 4.6jt"></div><span class="bar-lbl">Sep</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:95%;background:linear-gradient(180deg,#93c5fd,#3b82f6)" title="Okt: Rp 7.3jt"></div><span class="bar-lbl">Okt</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:78%;background:linear-gradient(180deg,#60a5fa,#3b82f6)" title="Nov: Rp 6.0jt"></div><span class="bar-lbl">Nov</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:100%;background:linear-gradient(180deg,#bfdbfe,#3b82f6)" title="Des: Rp 7.8jt"></div><span class="bar-lbl">Des</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h4>Kategori Penjualan</h4></div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="18"/>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="135 204" stroke-dashoffset="0"/>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#22c55e" stroke-width="18" stroke-dasharray="81 258" stroke-dashoffset="-135"/>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="54 285" stroke-dashoffset="-216"/>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#a855f7" stroke-width="18" stroke-dasharray="39 300" stroke-dashoffset="-270"/>
+          </svg>
+          <div class="donut-center"><h3>100%</h3><p>Total</p></div>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><span class="leg-label"><span class="leg-dot" style="background:#3b82f6"></span>Fashion</span><span class="leg-val">40%</span></div>
+          <div class="leg-item"><span class="leg-label"><span class="leg-dot" style="background:#22c55e"></span>Kuliner</span><span class="leg-val">24%</span></div>
+          <div class="leg-item"><span class="leg-label"><span class="leg-dot" style="background:#f59e0b"></span>Kerajinan</span><span class="leg-val">16%</span></div>
+          <div class="leg-item"><span class="leg-label"><span class="leg-dot" style="background:#a855f7"></span>Lainnya</span><span class="leg-val">20%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h4>Pesanan Terbaru</h4><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="showPage('pesanan',null)">Lihat Semua →</button></div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Pelanggan</th><th>Produk</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">N</div><div><span class="td-name">Niko Kadepa</span><span class="td-sub">#ORD-0041</span></div></div></td><td>Baju Batik Premium</td><td style="color:#22c55e;font-weight:700">Rp 185.000</td><td><span class="status s-green">Selesai</span></td></tr>
+            <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">M</div><div><span class="td-name">Maria Tekege</span><span class="td-sub">#ORD-0040</span></div></div></td><td>Kopi Arabika Papua</td><td style="color:#22c55e;font-weight:700">Rp 75.000</td><td><span class="status s-blue">Dikirim</span></td></tr>
+            <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#f59e0b,#d97706)">Y</div><div><span class="td-name">Yonas Pigome</span><span class="td-sub">#ORD-0039</span></div></div></td><td>Gelang Noken Asli</td><td style="color:#22c55e;font-weight:700">Rp 55.000</td><td><span class="status s-yellow">Proses</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h4>Aktivitas Terbaru</h4></div>
+        <div class="act-item"><div class="act-icon" style="background:rgba(34,197,94,0.15);color:#22c55e"><i class="fas fa-check-circle"></i></div><div class="act-info"><h5>Pesanan #0041 selesai</h5><p>Niko Kadepa – Rp 185.000</p></div><span class="act-time">2m lalu</span></div>
+        <div class="act-item"><div class="act-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6"><i class="fas fa-user-plus"></i></div><div class="act-info"><h5>Pengguna baru terdaftar</h5><p>Siti Kambu – Papua Tengah</p></div><span class="act-time">15m lalu</span></div>
+        <div class="act-item"><div class="act-icon" style="background:rgba(245,158,11,0.15);color:#f59e0b"><i class="fas fa-exclamation-triangle"></i></div><div class="act-info"><h5>Stok hampir habis</h5><p>Sambal Cabe Merah – sisa 3</p></div><span class="act-time">1j lalu</span></div>
+        <div class="act-item"><div class="act-icon" style="background:rgba(168,85,247,0.15);color:#a855f7"><i class="fas fa-credit-card"></i></div><div class="act-info"><h5>Pembayaran diterima</h5><p>Transfer BCA – Rp 420.000</p></div><span class="act-time">2j lalu</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PENGGUNA -->
+  <div class="content" id="page-pengguna">
+    <div class="page-title"><h2>Data Pengguna</h2><p>Kelola semua akun pengguna sistem</p></div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-head">
+        <h4>Daftar Pengguna <span class="cbadge cb-blue">3.492 total</span></h4>
+        <button class="btn-submit" onclick="openModal('Tambah Pengguna','user')"><i class="fas fa-plus"></i> Tambah Pengguna</button>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+        <input style="background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:12px;color:#fff;outline:none;flex:1;min-width:200px;font-family:inherit" placeholder="🔍 Cari pengguna..." oninput="filterTable('tblUser',this.value)"/>
+        <select onchange="showToast('Filter diterapkan')" style="background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:12px;color:#fff;outline:none;font-family:inherit"><option>Semua Role</option><option>Admin</option><option>Manager</option><option>Kasir</option><option>Viewer</option></select>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tblUser"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Bergabung</th><th>Aksi</th></tr></thead>
+        <tbody>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">A</div><div><span class="td-name">Admin Utama</span><span class="td-sub">ID: USR-001</span></div></div></td><td>admin@dakayaii.com</td><td><span class="status s-blue">Admin</span></td><td><span class="status s-green">Aktif</span></td><td>01 Jan 2024</td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Admin Utama')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Admin Utama')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">M</div><div><span class="td-name">Maria Tekege</span><span class="td-sub">ID: USR-002</span></div></div></td><td>maria@dakayaii.com</td><td><span class="status s-purple">Manager</span></td><td><span class="status s-green">Aktif</span></td><td>15 Jan 2024</td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Maria Tekege')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Maria Tekege')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#22c55e,#15803d)">Y</div><div><span class="td-name">Yonas Pigome</span><span class="td-sub">ID: USR-003</span></div></div></td><td>yonas@dakayaii.com</td><td><span class="status s-green">Kasir</span></td><td><span class="status s-green">Aktif</span></td><td>20 Feb 2024</td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Yonas Pigome')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Yonas Pigome')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#f59e0b,#d97706)">D</div><div><span class="td-name">Dorkas Tekege</span><span class="td-sub">ID: USR-004</span></div></div></td><td>dorkas@dakayaii.com</td><td><span class="status s-yellow">Viewer</span></td><td><span class="status s-yellow">Pending</span></td><td>05 Mar 2024</td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Dorkas Tekege')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Dorkas Tekege')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">K</div><div><span class="td-name">Karel Yeimo</span><span class="td-sub">ID: USR-005</span></div></div></td><td>karel@dakayaii.com</td><td><span class="status s-green">Kasir</span></td><td><span class="status s-red">Nonaktif</span></td><td>10 Mar 2024</td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Karel Yeimo')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Karel Yeimo')">Hapus</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PRODUK -->
+  <div class="content" id="page-produk">
+    <div class="page-title"><h2>Data Produk</h2><p>Kelola inventori dan stok produk</p></div>
+    <div class="card">
+      <div class="card-head">
+        <h4>Daftar Produk <span class="cbadge cb-purple">847 item</span></h4>
+        <button class="btn-submit" onclick="openModal('Tambah Produk','produk')"><i class="fas fa-plus"></i> Tambah Produk</button>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+        <input style="background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:12px;color:#fff;outline:none;flex:1;min-width:200px;font-family:inherit" placeholder="🔍 Cari produk..." oninput="filterTable('tblProduk',this.value)"/>
+        <select onchange="showToast('Kategori difilter')" style="background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:12px;color:#fff;outline:none;font-family:inherit"><option>Semua Kategori</option><option>Fashion</option><option>Kuliner</option><option>Kerajinan</option><option>Kesehatan</option><option>Elektronik</option></select>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tblProduk"><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#e91e63,#c2185b)">B</div><div><span class="td-name">Baju Batik Premium Papua</span><span class="td-sub">SKU: PRD-001</span></div></div></td><td>Fashion</td><td style="color:#22c55e;font-weight:700">Rp 185.000</td><td>124 pcs</td><td><span class="status s-green">Tersedia</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Baju Batik')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Baju Batik')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#f59e0b,#d97706)">K</div><div><span class="td-name">Kopi Arabika Papua Premium</span><span class="td-sub">SKU: PRD-002</span></div></div></td><td>Kuliner</td><td style="color:#22c55e;font-weight:700">Rp 75.000</td><td>89 pcs</td><td><span class="status s-green">Tersedia</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Kopi Arabika')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Kopi Arabika')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">G</div><div><span class="td-name">Gelang Noken Asli Papua</span><span class="td-sub">SKU: PRD-003</span></div></div></td><td>Kerajinan</td><td style="color:#22c55e;font-weight:700">Rp 55.000</td><td>56 pcs</td><td><span class="status s-green">Tersedia</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Gelang Noken')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Gelang Noken')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#22c55e,#15803d)">M</div><div><span class="td-name">Minyak Herbal Alami Papua</span><span class="td-sub">SKU: PRD-004</span></div></div></td><td>Kesehatan</td><td style="color:#22c55e;font-weight:700">Rp 95.000</td><td>3 pcs</td><td><span class="status s-yellow">Hampir Habis</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Minyak Herbal')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Minyak Herbal')">Hapus</button></td></tr>
+          <tr><td><div class="td-info"><div class="td-av" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">S</div><div><span class="td-name">Sambal Cabe Merah Papua</span><span class="td-sub">SKU: PRD-005</span></div></div></td><td>Kuliner</td><td style="color:#22c55e;font-weight:700">Rp 35.000</td><td>0 pcs</td><td><span class="status s-red">Habis</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;margin-right:4px" onclick="editItem('Sambal Cabe')">Edit</button><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="deleteItem('Sambal Cabe')">Hapus</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PESANAN -->
+  <div class="content" id="page-pesanan">
+    <div class="page-title"><h2>Data Pesanan</h2><p>Kelola semua transaksi pesanan masuk</p></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon si1"><i class="fas fa-inbox"></i></div><p class="stat-label">Pesanan Baru</p><div class="stat-val">12</div><span class="stat-change up">Hari ini</span></div>
+      <div class="stat-card"><div class="stat-icon" style="background:rgba(245,158,11,0.15);color:var(--yellow)"><i class="fas fa-clock"></i></div><p class="stat-label">Diproses</p><div class="stat-val">28</div><span class="stat-change" style="background:rgba(245,158,11,0.12);color:var(--yellow)">Menunggu</span></div>
+      <div class="stat-card"><div class="stat-icon" style="background:rgba(59,130,246,0.15);color:var(--blue)"><i class="fas fa-truck"></i></div><p class="stat-label">Dikirim</p><div class="stat-val">45</div><span class="stat-change cb-blue" style="background:rgba(59,130,246,0.12);color:var(--blue)">Dalam pengiriman</span></div>
+      <div class="stat-card"><div class="stat-icon si2"><i class="fas fa-check-double"></i></div><p class="stat-label">Selesai</p><div class="stat-val">1.199</div><span class="stat-change up">Total selesai</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h4>Semua Pesanan</h4>
+        <div style="display:flex;gap:8px">
+          <button class="cbadge cb-green" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Mengekspor data...')"><i class="fas fa-download"></i> Export</button>
+          <button class="btn-submit" onclick="openModal('Buat Pesanan Manual','pesanan')"><i class="fas fa-plus"></i> Buat Pesanan</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit;padding:8px 16px" onclick="filterStatus('tblPesanan','')">Semua</button>
+        <button class="cbadge" style="background:rgba(245,158,11,0.12);color:var(--yellow);cursor:pointer;border:none;font-family:inherit;padding:8px 16px" onclick="filterStatus('tblPesanan','Proses')">Diproses</button>
+        <button class="cbadge" style="background:rgba(59,130,246,0.12);color:var(--blue);cursor:pointer;border:none;font-family:inherit;padding:8px 16px" onclick="filterStatus('tblPesanan','Dikirim')">Dikirim</button>
+        <button class="cbadge cb-green" style="cursor:pointer;border:none;font-family:inherit;padding:8px 16px" onclick="filterStatus('tblPesanan','Selesai')">Selesai</button>
+        <button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit;padding:8px 16px" onclick="filterStatus('tblPesanan','Batal')">Dibatalkan</button>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tblPesanan"><thead><tr><th>No. Pesanan</th><th>Pelanggan</th><th>Produk</th><th>Total</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:700;color:var(--blue)">#ORD-0041</td><td>Niko Kadepa</td><td>Baju Batik Premium</td><td style="color:#22c55e;font-weight:700">Rp 185.000</td><td>17 Jun 2024</td><td><span class="status s-green">Selesai</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="viewDetail('#ORD-0041')">Detail</button></td></tr>
+          <tr><td style="font-weight:700;color:var(--blue)">#ORD-0040</td><td>Maria Tekege</td><td>Kopi Arabika Papua</td><td style="color:#22c55e;font-weight:700">Rp 75.000</td><td>17 Jun 2024</td><td><span class="status s-blue">Dikirim</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="viewDetail('#ORD-0040')">Detail</button></td></tr>
+          <tr><td style="font-weight:700;color:var(--blue)">#ORD-0039</td><td>Yonas Pigome</td><td>Gelang Noken Asli</td><td style="color:#22c55e;font-weight:700">Rp 55.000</td><td>16 Jun 2024</td><td><span class="status s-yellow">Proses</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="viewDetail('#ORD-0039')">Detail</button></td></tr>
+          <tr><td style="font-weight:700;color:var(--blue)">#ORD-0038</td><td>Dorkas Tekege</td><td>Minyak Herbal Alami</td><td style="color:#22c55e;font-weight:700">Rp 95.000</td><td>16 Jun 2024</td><td><span class="status s-green">Selesai</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="viewDetail('#ORD-0038')">Detail</button></td></tr>
+          <tr><td style="font-weight:700;color:var(--blue)">#ORD-0037</td><td>Karel Yeimo</td><td>Ukiran Kayu Asmat</td><td style="color:#22c55e;font-weight:700">Rp 350.000</td><td>15 Jun 2024</td><td><span class="status s-red">Batal</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="viewDetail('#ORD-0037')">Detail</button></td></tr>
+          <tr><td style="font-weight:700;color:var(--blue)">#ORD-0036</td><td>Siti Kambu</td><td>Teh Herbal + Sambal</td><td style="color:#22c55e;font-weight:700">Rp 80.000</td><td>15 Jun 2024</td><td><span class="status s-green">Selesai</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="viewDetail('#ORD-0036')">Detail</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PEMBAYARAN -->
+  <div class="content" id="page-pembayaran">
+    <div class="page-title"><h2>Data Pembayaran</h2><p>Riwayat dan status pembayaran transaksi</p></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon si2"><i class="fas fa-money-bill-wave"></i></div><p class="stat-label">Pendapatan Bulan Ini</p><div class="stat-val">Rp 6.8jt</div><span class="stat-change up"><i class="fas fa-arrow-up"></i> +8.5%</span></div>
+      <div class="stat-card"><div class="stat-icon si1"><i class="fas fa-check-circle"></i></div><p class="stat-label">Berhasil</p><div class="stat-val">234</div><span class="stat-change up">Transaksi</span></div>
+      <div class="stat-card"><div class="stat-icon" style="background:rgba(245,158,11,0.15);color:var(--yellow)"><i class="fas fa-clock"></i></div><p class="stat-label">Menunggu Konfirmasi</p><div class="stat-val">8</div><span class="stat-change" style="background:rgba(245,158,11,0.12);color:var(--yellow)">Perlu aksi</span></div>
+      <div class="stat-card"><div class="stat-icon" style="background:rgba(239,68,68,0.15);color:var(--red)"><i class="fas fa-times-circle"></i></div><p class="stat-label">Gagal / Refund</p><div class="stat-val">3</div><span class="stat-change down">Bulan ini</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h4>Riwayat Pembayaran</h4><button class="cbadge cb-green" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Mengekspor laporan pembayaran...')"><i class="fas fa-download"></i> Export PDF</button></div>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>ID Transaksi</th><th>Pelanggan</th><th>Metode</th><th>Jumlah</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--blue);font-weight:700">TRX-8841</td><td>Niko Kadepa</td><td><span class="status s-blue">Transfer BCA</span></td><td style="color:#22c55e;font-weight:700">Rp 185.000</td><td>17 Jun 2024</td><td><span class="status s-green">Berhasil</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Membuka bukti bayar TRX-8841')">Bukti</button></td></tr>
+          <tr><td style="color:var(--blue);font-weight:700">TRX-8840</td><td>Maria Tekege</td><td><span class="status s-purple">DANA</span></td><td style="color:#22c55e;font-weight:700">Rp 75.000</td><td>17 Jun 2024</td><td><span class="status s-green">Berhasil</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Membuka bukti bayar TRX-8840')">Bukti</button></td></tr>
+          <tr><td style="color:var(--blue);font-weight:700">TRX-8839</td><td>Yonas Pigome</td><td><span class="status s-yellow">GoPay</span></td><td style="color:#22c55e;font-weight:700">Rp 55.000</td><td>16 Jun 2024</td><td><span class="status s-yellow">Pending</span></td><td><button class="btn-submit" style="padding:5px 12px;font-size:11px" onclick="showToast('Pembayaran TRX-8839 dikonfirmasi ✓')">Konfirmasi</button></td></tr>
+          <tr><td style="color:var(--blue);font-weight:700">TRX-8838</td><td>Karel Yeimo</td><td><span class="status s-blue">Transfer BNI</span></td><td style="color:#22c55e;font-weight:700">Rp 350.000</td><td>15 Jun 2024</td><td><span class="status s-red">Refund</span></td><td><button class="cbadge cb-red" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Proses refund TRX-8838...')">Proses</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PENGIRIMAN -->
+  <div class="content" id="page-pengiriman">
+    <div class="page-title"><h2>Data Pengiriman</h2><p>Lacak dan kelola status pengiriman paket</p></div>
+    <div class="card">
+      <div class="card-head"><h4>Status Pengiriman</h4><button class="btn-submit" onclick="showToast('Memperbarui semua resi...')"><i class="fas fa-sync"></i> Refresh Resi</button></div>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>No. Resi</th><th>Pelanggan</th><th>Kurir</th><th>Tujuan</th><th>Estimasi</th><th>Status</th><th>Lacak</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--blue);font-weight:700">JNE123456789</td><td>Maria Tekege</td><td><span class="status s-blue">JNE</span></td><td>Nabire, Papua Tengah</td><td>18 Jun 2024</td><td><span class="status s-blue">Dalam Perjalanan</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Membuka tracking JNE123456789')">Lacak</button></td></tr>
+          <tr><td style="color:var(--blue);font-weight:700">SICEPAT987654</td><td>Siti Kambu</td><td><span class="status s-yellow">SiCepat</span></td><td>Enarotali, Papua Tengah</td><td>19 Jun 2024</td><td><span class="status s-yellow">Sortir Hub</span></td><td><button class="cbadge cb-blue" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Membuka tracking SICEPAT987654')">Lacak</button></td></tr>
+          <tr><td style="color:var(--blue);font-weight:700">POS001122334</td><td>Rama Pigome</td><td><span class="status s-purple">Pos Indonesia</span></td><td>Manokwari, Papua Barat</td><td>20 Jun 2024</td><td><span class="status s-green">Terkirim</span></td><td><button class="cbadge cb-green" style="cursor:pointer;border:none;font-family:inherit" onclick="showToast('Paket POS001122334 sudah diterima')">Selesai</button></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: LAPORAN -->
+  <div class="content" id="page-laporan">
+    <div class="page-title"><h2>Laporan</h2><p>Unduh dan cetak laporan bisnis</p></div>
+    <div class="grid3">
+      <div class="card" style="text-align:center;cursor:pointer" onclick="showToast('Mengunduh Laporan Penjualan PDF...')">
+        <div style="width:56px;height:56px;background:rgba(239,68,68,0.15);color:var(--red);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px"><i class="fas fa-file-pdf"></i></div>
+        <h4 style="color:#fff;margin-bottom:8px">Laporan Penjualan</h4>
+        <p style="color:var(--text);font-size:12px;margin-bottom:16px">Rekap penjualan bulanan & tahunan</p>
+        <button class="btn-submit" style="width:100%"><i class="fas fa-download"></i> Unduh PDF</button>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="showToast('Mengunduh Laporan Stok Excel...')">
+        <div style="width:56px;height:56px;background:rgba(34,197,94,0.15);color:var(--green);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px"><i class="fas fa-file-excel"></i></div>
+        <h4 style="color:#fff;margin-bottom:8px">Laporan Stok</h4>
+        <p style="color:var(--text);font-size:12px;margin-bottom:16px">Inventori dan pergerakan stok produk</p>
+        <button class="btn-submit btn-success" style="width:100%"><i class="fas fa-download"></i> Unduh Excel</button>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="showToast('Mengunduh Laporan Keuangan PDF...')">
+        <div style="width:56px;height:56px;background:rgba(59,130,246,0.15);color:var(--blue);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px"><i class="fas fa-chart-bar"></i></div>
+        <h4 style="color:#fff;margin-bottom:8px">Laporan Keuangan</h4>
+        <p style="color:var(--text);font-size:12px;margin-bottom:16px">Pemasukan, pengeluaran & laba rugi</p>
+        <button class="btn-submit" style="width:100%;background:var(--blue)"><i class="fas fa-download"></i> Unduh PDF</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h4>Laporan Periode</h4></div>
+      <div class="form-row" style="align-items:end">
+        <div class="form-group"><label>Dari Tanggal</label><input type="date" value="2024-06-01"/></div>
+        <div class="form-group"><label>Sampai Tanggal</label><input type="date" value="2024-06-17"/></div>
+        <div class="form-group"><label>Jenis Laporan</label><select><option>Penjualan</option><option>Stok</option><option>Keuangan</option><option>Pengguna</option></select></div>
+        <div class="form-group"><label>&nbsp;</label><button class="btn-submit" onclick="showToast('Membuat laporan periode...')"><i class="fas fa-search"></i> Generate</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: ANALITIK -->
+  <div class="content" id="page-analitik">
+    <div class="page-title"><h2>Analitik</h2><p>Insight dan data performa bisnis</p></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon si1"><i class="fas fa-eye"></i></div><p class="stat-label">Pengunjung Hari Ini</p><div class="stat-val">1.284</div><span class="stat-change up"><i class="fas fa-arrow-up"></i> +18%</span></div>
+      <div class="stat-card"><div class="stat-icon si2"><i class="fas fa-mouse-pointer"></i></div><p class="stat-label">Konversi</p><div class="stat-val">4.2%</div><span class="stat-change up"><i class="fas fa-arrow-up"></i> +0.3%</span></div>
+      <div class="stat-card"><div class="stat-icon si3"><i class="fas fa-clock"></i></div><p class="stat-label">Rata-rata Durasi</p><div class="stat-val">3m 42s</div><span class="stat-change up"><i class="fas fa-arrow-up"></i> +12s</span></div>
+      <div class="stat-card"><div class="stat-icon si4"><i class="fas fa-undo"></i></div><p class="stat-label">Bounce Rate</p><div class="stat-val">32%</div><span class="stat-change down"><i class="fas fa-arrow-down"></i> -5%</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h4>Trafik Mingguan</h4><span class="cbadge cb-green">Real-time</span></div>
+      <div class="chart-bars" style="height:160px">
+        <div class="bar-wrap"><div class="bar" style="height:60%;background:linear-gradient(180deg,#a855f7,#7c3aed)"></div><span class="bar-lbl">Sen</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:75%;background:linear-gradient(180deg,#a855f7,#7c3aed)"></div><span class="bar-lbl">Sel</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:50%;background:linear-gradient(180deg,#a855f7,#7c3aed)"></div><span class="bar-lbl">Rab</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:90%;background:linear-gradient(180deg,#c084fc,#a855f7)"></div><span class="bar-lbl">Kam</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:100%;background:linear-gradient(180deg,#c084fc,#a855f7)"></div><span class="bar-lbl">Jum</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:80%;background:linear-gradient(180deg,#a855f7,#7c3aed)"></div><span class="bar-lbl">Sab</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:45%;background:linear-gradient(180deg,#a855f7,#7c3aed)"></div><span class="bar-lbl">Min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PENGATURAN -->
+  <div class="content" id="page-pengaturan">
+    <div class="page-title"><h2>Pengaturan</h2><p>Konfigurasi sistem dan profil akun</p></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h4>Profil Akun</h4></div>
+        <div style="text-align:center;margin-bottom:20px">
+          <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--blue),#1d4ed8);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;margin:0 auto 12px">A</div>
+          <h4 style="color:#fff;margin-bottom:4px">Admin Utama</h4>
+          <p style="color:var(--text);font-size:12px">admin@dakayaii.com</p>
+          <span class="status s-blue" style="margin-top:8px;display:inline-block">Super Admin</span>
+        </div>
+        <div class="form-group" style="margin-bottom:12px"><label>Nama Lengkap</label><input type="text" value="Admin Utama"/></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Email</label><input type="email" value="admin@dakayaii.com"/></div>
+        <div class="form-group" style="margin-bottom:16px"><label>No. WhatsApp</label><input type="text" value="0812 5285 1561"/></div>
+        <button class="btn-submit" onclick="showToast('Profil berhasil disimpan ✓')" style="width:100%"><i class="fas fa-save"></i> Simpan Perubahan</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><h4>Pengaturan Sistem</h4></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Nama Toko</label><input type="text" value="DakayaIIShop"/></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Mata Uang</label><select><option>Rupiah (IDR)</option><option>Dollar (USD)</option></select></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Zona Waktu</label><select><option>WIB (GMT+7)</option><option>WITA (GMT+8)</option><option>WIT (GMT+9)</option></select></div>
+        <div class="form-group" style="margin-bottom:16px"><label>Bahasa</label><select><option>Bahasa Indonesia</option><option>English</option></select></div>
+        <button class="btn-submit" onclick="showToast('Pengaturan sistem disimpan ✓')" style="width:100%"><i class="fas fa-cog"></i> Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: KEAMANAN -->
+  <div class="content" id="page-keamanan">
+    <div class="page-title"><h2>Keamanan</h2><p>Kelola keamanan akun dan akses sistem</p></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h4>Ganti Password</h4></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Password Lama</label><input type="password" placeholder="Masukkan password lama"/></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Password Baru</label><input type="password" placeholder="Minimal 8 karakter"/></div>
+        <div class="form-group" style="margin-bottom:16px"><label>Konfirmasi Password</label><input type="password" placeholder="Ulangi password baru"/></div>
+        <button class="btn-submit btn-danger" onclick="showToast('Password berhasil diperbarui ✓')" style="width:100%"><i class="fas fa-lock"></i> Perbarui Password</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><h4>Log Aktivitas Login</h4></div>
+        <div class="act-item"><div class="act-icon" style="background:rgba(34,197,94,0.15);color:#22c55e"><i class="fas fa-sign-in-alt"></i></div><div class="act-info"><h5>Login berhasil</h5><p>Chrome – Windows 11 – Timika, Papua</p></div><span class="act-time">Baru saja</span></div>
+        <div class="act-item"><div class="act-icon" style="background:rgba(34,197,94,0.15);color:#22c55e"><i class="fas fa-sign-in-alt"></i></div><div class="act-info"><h5>Login berhasil</h5><p>Chrome – Windows 11 – Timika, Papua</p></div><span class="act-time">1 jam lalu</span></div>
+        <div class="act-item"><div class="act-icon" style="background:rgba(239,68,68,0.15);color:#ef4444"><i class="fas fa-exclamation-triangle"></i></div><div class="act-info"><h5>Percobaan login gagal</h5><p>IP: 103.12.xx.xx – Lokasi tidak dikenal</p></div><span class="act-time">2 jam lalu</span></div>
+        <div style="margin-top:16px"><button class="btn-submit" onclick="showToast('Semua sesi lain telah diakhiri ✓')" style="width:100%;background:var(--red)"><i class="fas fa-sign-out-alt"></i> Keluar Semua Sesi Lain</button></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+const pageTitles = {
+  dashboard:'Dashboard Utama', pengguna:'Data Pengguna', produk:'Data Produk',
+  laporan:'Laporan', pesanan:'Manajemen Pesanan', pembayaran:'Data Pembayaran',
+  pengiriman:'Data Pengiriman', analitik:'Analitik & Trafik',
+  pengaturan:'Pengaturan Akun', keamanan:'Keamanan Sistem'
+};
+
+function showPage(id, el) {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+  document.getElementById('pageTitle').textContent = pageTitles[id] || id;
+  if (el) {
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+  } else {
+    document.querySelectorAll('.sb-item').forEach(item => {
+      if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'"+id+"'")) {
+        document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+      }
+    });
+  }
+}
+
+function showToast(msg, icon) {
+  const t = document.getElementById('toast');
+  t.innerHTML = '<i class="fas fa-check-circle" style="color:var(--green)"></i> ' + msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function openModal(title, type) {
+  document.getElementById('modalTitle').textContent = title;
+  let body = '';
+  if (type === 'user') {
+    body = `<div class="form-row"><div class="form-group"><label>Nama Lengkap</label><input type="text" placeholder="Masukkan nama..."/></div><div class="form-group"><label>Email</label><input type="email" placeholder="email@domain.com"/></div></div><div class="form-row"><div class="form-group"><label>Role</label><select><option>Admin</option><option>Manager</option><option>Kasir</option><option>Viewer</option></select></div><div class="form-group"><label>Password</label><input type="password" placeholder="Min. 8 karakter"/></div></div><div style="display:flex;gap:10px;margin-top:8px"><button class="btn-submit" onclick="saveModal('Pengguna baru')" style="flex:1">Simpan</button><button class="btn-submit" style="background:rgba(255,255,255,0.08);flex:1" onclick="closeModal()">Batal</button></div>`;
+  } else if (type === 'produk') {
+    body = `<div class="form-row"><div class="form-group"><label>Nama Produk</label><input type="text" placeholder="Nama produk..."/></div><div class="form-group"><label>Kategori</label><select><option>Fashion</option><option>Kuliner</option><option>Kerajinan</option><option>Kesehatan</option></select></div></div><div class="form-row"><div class="form-group"><label>Harga</label><input type="number" placeholder="0"/></div><div class="form-group"><label>Stok</label><input type="number" placeholder="0"/></div></div><div class="form-group" style="margin-bottom:16px"><label>Deskripsi</label><textarea placeholder="Deskripsi produk..."></textarea></div><div style="display:flex;gap:10px"><button class="btn-submit" onclick="saveModal('Produk baru')" style="flex:1">Simpan</button><button class="btn-submit" style="background:rgba(255,255,255,0.08);flex:1" onclick="closeModal()">Batal</button></div>`;
+  } else if (type === 'pesanan') {
+    body = `<div class="form-row"><div class="form-group"><label>Nama Pelanggan</label><input type="text" placeholder="Nama pelanggan..."/></div><div class="form-group"><label>No. WhatsApp</label><input type="text" placeholder="0812..."/></div></div><div class="form-row"><div class="form-group"><label>Produk</label><select><option>Baju Batik Premium</option><option>Kopi Arabika Papua</option><option>Gelang Noken</option><option>Minyak Herbal</option></select></div><div class="form-group"><label>Jumlah</label><input type="number" value="1" min="1"/></div></div><div class="form-group" style="margin-bottom:16px"><label>Alamat Pengiriman</label><textarea placeholder="Alamat lengkap..."></textarea></div><div style="display:flex;gap:10px"><button class="btn-submit" onclick="saveModal('Pesanan baru')" style="flex:1">Buat Pesanan</button><button class="btn-submit" style="background:rgba(255,255,255,0.08);flex:1" onclick="closeModal()">Batal</button></div>`;
+  }
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+function saveModal(item) { closeModal(); showToast(item + ' berhasil ditambahkan ✓'); }
+function editItem(name) { showToast('Membuka form edit: ' + name); }
+function deleteItem(name) { if (confirm('Hapus ' + name + '?')) showToast(name + ' berhasil dihapus'); }
+function viewDetail(id) { showToast('Membuka detail pesanan ' + id); }
+
+function filterTable(tableId, q) {
+  const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+  q = q.toLowerCase();
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+
+function filterStatus(tableId, status) {
+  const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+  rows.forEach(r => { r.style.display = (!status || r.textContent.includes(status)) ? '' : 'none'; });
+  showToast('Filter: ' + (status || 'Semua'));
+}
+
+function handleSearch(q) {
+  const active = document.querySelector('.content.active');
+  if (!active) return;
+  const tbl = active.querySelector('table tbody');
+  if (!tbl) return;
+  q = q.toLowerCase();
+  tbl.querySelectorAll('tr').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+
+function showNotifPanel() { showPage('keamanan', null); showToast('3 notifikasi baru'); }
+
+// Counter animation
+function animCount(id, target, prefix, suffix) {
+  const el = document.getElementById(id); if (!el) return;
+  let count = 0; const step = target / 60;
+  const t = setInterval(() => {
+    count = Math.min(count + step, target);
+    el.textContent = prefix + Math.floor(count).toLocaleString('id-ID') + suffix;
+    if (count >= target) clearInterval(t);
+  }, 25);
+}
+window.addEventListener('load', () => {
+  animCount('sv1', 1284, '', '');
+  animCount('sv2', 68500000, 'Rp ', '');
+  animCount('sv3', 3492, '', '');
+  animCount('sv4', 847, '', '');
+});
+
+// Close modal on overlay click
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+
+<!-- FOOTER -->
+<div style="background:#0d0d1a;padding:16px 28px;text-align:center;border-top:1px solid rgba(255,255,255,0.06)">
+  <p style="color:rgba(255,255,255,0.35);font-size:12px">&copy; 2026 <span style="color:#3b82f6">SiDakayaII</span> &mdash; Sistem Informasi Demo oleh <span style="color:#3b82f6">DakayaII</span>. Hak Cipta Dilindungi.</p>
+</div>
+</body>
+</html>
+

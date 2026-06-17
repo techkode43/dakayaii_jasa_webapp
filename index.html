@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DakayaII – Jasa Pembuatan Website & Aplikasi</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome dari CDN cepat -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Google Fonts dengan display=swap agar tidak block render -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <nav class="container nav-container">
+      <a href="#" class="logo">
+        <img src="logo.svg" alt="DakayaII" class="logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#demo">Klien</a></li>
+        <li><a href="#testimonials">Testimoni</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-tag"><i class="fas fa-code"></i> &nbsp;Jasa Pembuatan Web & Aplikasi</p>
+        <h1>Wujudkan Ide Anda<br />Jadi <span>Website & App</span><br />Profesional</h1>
+        <p class="hero-desc">DakayaII hadir untuk membantu Anda memiliki website atau aplikasi impian — cepat, modern, responsif, dan sesuai kebutuhan bisnis Anda.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> &nbsp;Pesan Sekarang</a>
+          <a href="#demo" class="btn btn-outline"><i class="fas fa-eye"></i> &nbsp;Lihat Demo</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><h3>50+</h3><p>Proyek Selesai</p></div>
+          <div class="stat"><h3>40+</h3><p>Klien Puas</p></div>
+          <div class="stat"><h3>3+</h3><p>Tahun Pengalaman</p></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-brosur-wrap">
+          <div class="hero-circle"></div>
+          <img src="brosur.jpeg" alt="Brosur DakayaII" class="hero-brosur" id="heroBrosur" />
+          <div class="hero-badges">
+            <div class="hero-badge"><i class="fas fa-globe"></i><span>Website</span></div>
+            <div class="hero-badge"><i class="fas fa-mobile-alt"></i><span>Aplikasi</span></div>
+            <div class="hero-badge"><i class="fas fa-check-circle"></i><span>Tepat Waktu</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Yang Kami Kerjakan</p>
+        <h2>Layanan <span>Jasa</span> Kami</h2>
+        <p class="section-desc">Solusi digital lengkap dari desain hingga pengembangan, siap membantu bisnis Anda hadir secara online.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>Website Company Profile</h3>
+          <p>Website resmi bisnis Anda yang elegan dan profesional untuk tampil percaya diri.</p>
+          <span class="service-price">Mulai Rp 500.000</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h3>Toko Online / E-Commerce</h3>
+          <p>Jualan online lebih mudah dengan toko digital lengkap beserta dashboard admin.</p>
+          <span class="service-price">Mulai Rp 1.500.000</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Aplikasi Android & iOS</h3>
+          <p>Aplikasi mobile untuk bisnis Anda, dari konsep hingga publish di Play Store & App Store.</p>
+          <span class="service-price">Mulai Rp 3.000.000</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-database"></i></div>
+          <h3>Sistem Informasi / Dashboard</h3>
+          <p>Sistem manajemen data, laporan, dan dashboard khusus sesuai kebutuhan bisnis Anda.</p>
+          <span class="service-price">Mulai Rp 2.000.000</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>UI/UX Design</h3>
+          <p>Desain tampilan website atau aplikasi yang menarik dan nyaman digunakan pengguna.</p>
+          <span class="service-price">Mulai Rp 300.000</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <h3>Maintenance & Revisi</h3>
+          <p>Perawatan website/app yang sudah ada — update konten, perbaikan bug, fitur baru.</p>
+          <span class="service-price">Mulai Rp 200.000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="process section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Cara Kerja Kami</p>
+        <h2>Proses <span>Simple</span> & Transparan</h2>
+        <p class="section-desc">Kami percaya proses yang jelas menghasilkan proyek yang sukses.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="fas fa-comments"></i></div>
+          <h3>Konsultasi</h3>
+          <p>Ceritakan kebutuhan Anda. Kami diskusikan fitur, desain, dan anggaran bersama tanpa biaya.</p>
+        </div>
+        <div class="process-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+          <h3>Penawaran & Deal</h3>
+          <p>Kami kirimkan rincian harga dan timeline. Setelah deal, proyek langsung dimulai.</p>
+        </div>
+        <div class="process-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i class="fas fa-code"></i></div>
+          <h3>Pengerjaan</h3>
+          <p>Kami kerjakan proyek dengan update progress berkala agar Anda bisa pantau perkembangannya.</p>
+        </div>
+        <div class="process-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-icon"><i class="fas fa-rocket"></i></div>
+          <h3>Selesai & Launch</h3>
+          <p>Setelah revisi dan persetujuan Anda, website/app siap diluncurkan. Garansi revisi included!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about section">
+    <div class="container about-container">
+      <div class="about-image">
+        <div class="about-img-box">
+          <div class="about-img-inner">
+            <div class="about-code-block">
+              <div class="code-line"><span class="c-blue">const</span> <span class="c-white">dakayaii</span> <span class="c-blue">=</span> <span class="c-yellow">{</span></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="c-green">service</span><span class="c-white">:</span> <span class="c-orange">"Web & App"</span><span class="c-white">,</span></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="c-green">quality</span><span class="c-white">:</span> <span class="c-orange">"Premium"</span><span class="c-white">,</span></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="c-green">price</span><span class="c-white">:</span> <span class="c-orange">"Terjangkau"</span><span class="c-white">,</span></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="c-green">support</span><span class="c-white">:</span> <span class="c-blue">true</span></div>
+              <div class="code-line"><span class="c-yellow">}</span></div>
+              <div class="code-cursor">▌</div>
+            </div>
+          </div>
+          <div class="about-badge">
+            <i class="fas fa-shield-alt"></i>
+            <div><h4>Garansi Revisi</h4><p>Sampai Puas</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-tag">Tentang DakayaII</p>
+        <h2>Kami Bantu Bisnis Anda <span>Go Digital</span> dengan Mudah</h2>
+        <p>DakayaII adalah layanan jasa pembuatan website dan aplikasi yang berfokus pada kualitas, ketepatan waktu, dan harga yang terjangkau. Kami melayani UMKM, startup, perusahaan, maupun individu.</p>
+        <p>Dengan pengalaman mengerjakan 50+ proyek, kami memahami apa yang dibutuhkan klien — solusi digital yang benar-benar bekerja untuk bisnis Anda.</p>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:14px;color:#888">
+          <i class="fas fa-map-marker-alt" style="color:var(--primary)"></i>
+          <span>Berbasis di <strong style="color:var(--dark)">Papua Tengah</strong>, melayani seluruh Indonesia</span>
+        </div>
+        <div class="about-features">
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Harga transparan & terjangkau</span></div>
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Garansi revisi sampai puas</span></div>
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Pengerjaan tepat waktu</span></div>
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Support after-launch gratis</span></div>
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Desain modern & responsif</span></div>
+          <div class="feature"><i class="fas fa-check-circle"></i><span>Teknologi terkini & aman</span></div>
+        </div>
+        <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> &nbsp;Konsultasi Gratis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO WEBSITE -->
+  <section id="demo" class="demo-section section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Portofolio Demo</p>
+        <h2>Contoh Website yang <span>Sudah Kami Buat</span></h2>
+        <p class="section-desc">Klik salah satu contoh untuk melihat demo langsung hasil kerja kami.</p>
+      </div>
+
+      <div class="demo-grid">
+
+        <!-- Card 1: Company Profile -->
+        <div class="demo-card">
+          <div class="demo-card-preview">
+            <div class="demo-mini-bar">
+              <span class="dmb-dot dmb-r"></span><span class="dmb-dot dmb-y"></span><span class="dmb-dot dmb-g"></span>
+              <span class="dmb-url">website-bisnis.id</span>
+              <a href="demo.html" target="_blank" class="dmb-ext"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="demo-iframe-mini">
+              <iframe src="demo.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="demo-card-overlay">
+              <a href="demo.html" target="_blank" class="demo-preview-btn"><i class="fas fa-eye"></i> Lihat Demo</a>
+            </div>
+          </div>
+          <div class="demo-card-info">
+            <span class="demo-card-tag" style="background:rgba(108,99,255,0.1);color:var(--primary)"><i class="fas fa-globe"></i> Company Profile</span>
+            <h4>Website Bisnis / Jasa</h4>
+            <p>Cocok untuk UMKM, instansi & perusahaan.</p>
+            <div class="demo-card-chips">
+              <span>Responsif</span><span>Modern</span><span>SEO Ready</span>
+            </div>
+            <div class="demo-card-actions">
+              <a href="demo.html" target="_blank" class="dca-view"><i class="fas fa-eye"></i> Demo</a>
+              <a href="https://wa.me/6281252851561?text=Halo%20DakayaII%2C%20saya%20mau%20pesan%20website%20bisnis" target="_blank" class="dca-order"><i class="fab fa-whatsapp"></i> Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Toko Online -->
+        <div class="demo-card">
+          <div class="demo-card-preview">
+            <div class="demo-mini-bar">
+              <span class="dmb-dot dmb-r"></span><span class="dmb-dot dmb-y"></span><span class="dmb-dot dmb-g"></span>
+              <span class="dmb-url">toko-online.id</span>
+              <a href="demo2.html" target="_blank" class="dmb-ext"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="demo-iframe-mini">
+              <iframe src="demo2.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="demo-card-overlay">
+              <a href="demo2.html" target="_blank" class="demo-preview-btn" style="background:#e91e63"><i class="fas fa-eye"></i> Lihat Demo</a>
+            </div>
+          </div>
+          <div class="demo-card-info">
+            <span class="demo-card-tag" style="background:rgba(233,30,99,0.1);color:#e91e63"><i class="fas fa-shopping-cart"></i> Toko Online</span>
+            <h4>E-Commerce / Toko Online</h4>
+            <p>Lengkap dengan keranjang, promo & checkout.</p>
+            <div class="demo-card-chips">
+              <span>Katalog</span><span>Keranjang</span><span>Promo</span>
+            </div>
+            <div class="demo-card-actions">
+              <a href="demo2.html" target="_blank" class="dca-view" style="background:#e91e63"><i class="fas fa-eye"></i> Demo</a>
+              <a href="https://wa.me/6281252851561?text=Halo%20DakayaII%2C%20saya%20mau%20pesan%20toko%20online" target="_blank" class="dca-order"><i class="fab fa-whatsapp"></i> Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Sistem Informasi (Coming Soon) -->
+        <div class="demo-card">
+          <div class="demo-card-preview">
+            <div class="demo-mini-bar">
+              <span class="dmb-dot dmb-r"></span><span class="dmb-dot dmb-y"></span><span class="dmb-dot dmb-g"></span>
+              <span class="dmb-url">sistem-informasi.id</span>
+              <a href="demo3.html" target="_blank" class="dmb-ext"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="demo-iframe-mini">
+              <iframe src="demo3.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="demo-card-overlay">
+              <a href="demo3.html" target="_blank" class="demo-preview-btn" style="background:#2196f3"><i class="fas fa-eye"></i> Lihat Demo</a>
+            </div>
+          </div>
+          <div class="demo-card-info">
+            <span class="demo-card-tag" style="background:rgba(33,150,243,0.1);color:#2196f3"><i class="fas fa-database"></i> Sistem Informasi</span>
+            <h4>Dashboard & Sistem Data</h4>
+            <p>Manajemen data, laporan & dashboard admin.</p>
+            <div class="demo-card-chips">
+              <span>Dashboard</span><span>Laporan</span><span>Admin</span>
+            </div>
+            <div class="demo-card-actions">
+              <a href="demo3.html" target="_blank" class="dca-view" style="background:#2196f3"><i class="fas fa-eye"></i> Demo</a>
+              <a href="https://wa.me/6281252851561?text=Halo%20DakayaII%2C%20saya%20mau%20pesan%20sistem%20informasi" target="_blank" class="dca-order"><i class="fab fa-whatsapp"></i> Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Aplikasi Mobile -->
+        <div class="demo-card">
+          <div class="demo-card-preview">
+            <div class="demo-mini-bar">
+              <span class="dmb-dot dmb-r"></span><span class="dmb-dot dmb-y"></span><span class="dmb-dot dmb-g"></span>
+              <span class="dmb-url">aplikasi-mobile.id</span>
+              <a href="demo4.html" target="_blank" class="dmb-ext"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="demo-iframe-mini">
+              <iframe src="demo4.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="demo-card-overlay">
+              <a href="demo4.html" target="_blank" class="demo-preview-btn" style="background:#4caf50"><i class="fas fa-eye"></i> Lihat Demo</a>
+            </div>
+          </div>
+          <div class="demo-card-info">
+            <span class="demo-card-tag" style="background:rgba(76,175,80,0.1);color:#4caf50"><i class="fas fa-mobile-alt"></i> Mobile App</span>
+            <h4>Aplikasi Android & iOS</h4>
+            <p>Dari konsep hingga publish di Play Store.</p>
+            <div class="demo-card-chips">
+              <span>Android</span><span>iOS</span><span>Play Store</span>
+            </div>
+            <div class="demo-card-actions">
+              <a href="demo4.html" target="_blank" class="dca-view" style="background:#4caf50"><i class="fas fa-eye"></i> Demo</a>
+              <a href="https://wa.me/6281252851561?text=Halo%20DakayaII%2C%20saya%20mau%20pesan%20aplikasi%20mobile" target="_blank" class="dca-order"><i class="fab fa-whatsapp"></i> Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: UI/UX & Maintenance -->
+        <div class="demo-card">
+          <div class="demo-card-preview">
+            <div class="demo-mini-bar">
+              <span class="dmb-dot dmb-r"></span><span class="dmb-dot dmb-y"></span><span class="dmb-dot dmb-g"></span>
+              <span class="dmb-url">uiux-maintenance.id</span>
+              <a href="demo5.html" target="_blank" class="dmb-ext"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="demo-iframe-mini">
+              <iframe src="demo5.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+            </div>
+            <div class="demo-card-overlay">
+              <a href="demo5.html" target="_blank" class="demo-preview-btn" style="background:#a855f7"><i class="fas fa-eye"></i> Lihat Demo</a>
+            </div>
+          </div>
+          <div class="demo-card-info">
+            <span class="demo-card-tag" style="background:rgba(168,85,247,0.1);color:#a855f7"><i class="fas fa-paint-brush"></i> UI/UX & Maintenance</span>
+            <h4>UI/UX Design & Maintenance</h4>
+            <p>Desain komponen UI profesional & layanan perawatan website.</p>
+            <div class="demo-card-chips">
+              <span>Design</span><span>Components</span><span>Maintenance</span>
+            </div>
+            <div class="demo-card-actions">
+              <a href="demo5.html" target="_blank" class="dca-view" style="background:#a855f7"><i class="fas fa-eye"></i> Demo</a>
+              <a href="https://wa.me/6281252851561?text=Halo%20DakayaII%2C%20saya%20mau%20pesan%20UI/UX%20Design%20atau%20Maintenance" target="_blank" class="dca-order"><i class="fab fa-whatsapp"></i> Pesan</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Kata Klien Kami</p>
+        <h2>Mereka Sudah <span>Percaya</span> Kami</h2>
+      </div>
+      <div class="testimonial-slider">
+        <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p>"Terima kasih DakayaII! Website toko online saya jadi keren banget dan pengunjung langsung meningkat. Harganya juga sangat terjangkau, worth it banget!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av1"></div>
+              <div><h4>Niko Kadepa</h4><span>nikokadepa.com</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p>"Saya butuh aplikasi kasir untuk warung saya. DakayaII kerjain dengan cepat, hasilnya memuaskan, dan sampai sekarang masih bantu kalau ada masalah. Recommended!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av2"></div>
+              <div><h4>Karel Yeimo</h4><span>karelyeimo.com</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p>"Website company profile kami dibuat dalam 5 hari kerja. Desainnya profesional dan klien-klien kami jadi lebih percaya sama bisnis kami. Mantap DakayaII!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av3"></div>
+              <div><h4>Mesak Kayame</h4><span>mesakayame.com</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p>"DakayaII bikin website untuk usaha saya di Nabire. Hasilnya luar biasa, tampilan modern dan mudah digunakan. Pelanggan saya makin percaya sama bisnis kami!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av1"></div>
+              <div><h4>Yonas Pigome</h4><span>yonaspigome.com</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p>"Saya dari Timika, sudah pakai jasa DakayaII untuk bikin aplikasi android usaha saya. Prosesnya cepat, harganya pas di kantong, dan hasilnya memuaskan sekali!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av2"></div>
+              <div><h4>Marius Mote</h4><span>mariusmote.com</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p>"Website toko saya di Enarotali sekarang bisa diakses dari mana saja. DakayaII kerja profesional dan responsif. Sangat membantu kemajuan usaha kami di Papua Tengah!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av3"></div>
+              <div><h4>Dorkas Tekege</h4><span>darkastekege.com</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-dots" id="testimonialDots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+          <span class="dot" data-index="3"></span>
+          <span class="dot" data-index="4"></span>
+          <span class="dot" data-index="5"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="container cta-content">
+      <div>
+        <h2>Siap Punya Website atau Aplikasi Sendiri?</h2>
+        <p>Konsultasi gratis, tidak ada kewajiban. Ceritakan kebutuhan Anda sekarang!</p>
+      </div>
+      <a href="#contact" class="btn btn-white"><i class="fas fa-comments"></i> &nbsp;Hubungi Kami Sekarang</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact section">
+    <div class="container contact-container">
+      <div class="contact-info">
+        <p class="section-tag">Hubungi Kami</p>
+        <h2>Yuk, <span>Mulai</span> Proyek Anda!</h2>
+        <p>Ceritakan apa yang Anda butuhkan. Kami siap memberikan solusi terbaik dengan harga yang sesuai budget Anda.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div><h4>WhatsApp</h4><p>0812 5285 1561</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div><h4>Email</h4><p>agabunai96@gmail.com</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+            <div><h4>Instagram</h4><p>@bunaikabut</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><h4>Lokasi</h4><p>Papua Tengah, Indonesia</p></div>
+          </div>
+        </div>
+        <div class="contact-highlight">
+          <div class="highlight-item"><i class="fas fa-bolt"></i><span>Respon cepat &lt; 1 jam</span></div>
+          <div class="highlight-item"><i class="fas fa-tag"></i><span>Harga mulai Rp 500rb</span></div>
+          <div class="highlight-item"><i class="fas fa-redo"></i><span>Garansi revisi gratis</span></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <input type="text" id="name" name="name" placeholder="Nama Lengkap Anda" required />
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <input type="text" id="whatsapp" name="whatsapp" placeholder="Nomor WhatsApp" required />
+            <span class="form-error" id="whatsappError"></span>
+          </div>
+          <div class="form-group">
+            <select id="service" name="service">
+              <option value=– disabled selected>Pilih Jenis Layanan</option>
+              <option value="company">Website Company Profile</option>
+              <option value="toko">Toko Online / E-Commerce</option>
+              <option value="app">Aplikasi Android / iOS</option>
+              <option value="sistem">Sistem Informasi / Dashboard</option>
+              <option value="uiux">UI/UX Design</option>
+              <option value="maintenance">Maintenance / Revisi</option>
+              <option value="other">Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="message" name="message" placeholder="Ceritakan kebutuhan Anda..." rows="5" required></textarea>
+            <span class="form-error" id="messageError"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Kirim Pesan</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+          <a href="https://wa.me/6281252851561?text=Halo%20DakayaII%2C%20saya%20mau%20konsultasi" target="_blank" class="btn btn-wa btn-full">
+            <i class="fab fa-whatsapp"></i>
+            <span>Chat Langsung via WhatsApp</span>
+          </a>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle"></i> Pesan terkirim! Kami akan segera menghubungi Anda.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <img src="logo.svg" alt="DakayaII" class="logo-img logo-img-footer" />
+        </a>
+        <p>Jasa pembuatan website dan aplikasi profesional. Harga terjangkau, kualitas premium, garansi revisi.</p>
+        <div style="display:flex;align-items:center;gap:8px;margin:10px 0 16px;font-size:13px;color:rgba(255,255,255,0.55)">
+          <i class="fas fa-map-marker-alt" style="color:var(--secondary);font-size:14px"></i>
+          <span>Papua Tengah, Indonesia</span>
+        </div>
+        <div class="social-links">
+          <a href="https://wa.me/6281252851561" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/reel/DZqXQPyT7uU/?igsh=M3drc3E4ajBuY3o0" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/share/p/1E9zhae7pJ/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://vt.tiktok.com/ZSQgdK7Up/" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#demo">Demo Website</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#services">Website Company Profile</a></li>
+          <li><a href="#services">Toko Online</a></li>
+          <li><a href="#services">Aplikasi Android/iOS</a></li>
+          <li><a href="#services">Sistem Informasi</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Konsultasi Gratis</h4>
+        <p>Punya pertanyaan? Hubungi kami langsung via WhatsApp!</p>
+        <a href="https://wa.me/6281252851561" target="_blank" class="btn-wa-footer">
+          <i class="fab fa-whatsapp"></i> Chat WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DakayaII – Jasa Pembuatan Website & Aplikasi. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/6281252851561?text=Halo%20DakayaII%2C%20saya%20mau%20konsultasi" 
+     target="_blank" 
+     class="floating-wa" 
+     aria-label="Chat WhatsApp DakayaII">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Chat Sekarang</span>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+

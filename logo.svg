@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 90" fill="none">
+  <defs>
+    <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="gBlue2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="gText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ring berputar lambat -->
+  <g transform="translate(42,45)">
+    <circle r="36" fill="none" stroke="url(#gBlue)" stroke-width="1.5"
+            stroke-dasharray="20 8" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate"
+        from="0" to="360" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="30" fill="none" stroke="#3B82F6" stroke-width="0.8"
+            stroke-dasharray="12 15" opacity="0.3">
+      <animateTransform attributeName="transform" type="rotate"
+        from="360" to="0" dur="12s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Background icon pulse -->
+  <circle cx="42" cy="45" r="28" fill="url(#gBlue)" opacity="0.12">
+    <animate attributeName="r" values="28;32;28" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.12;0.22;0.12" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="42" cy="45" r="26" fill="url(#gBlue)" opacity="0.18"/>
+
+  <!-- Huruf D -->
+  <g filter="url(#glow)">
+    <path d="M28 24 L28 66 L44 66 Q62 66 62 45 Q62 24 44 24 Z
+             M36 31 L43 31 Q54 31 54 45 Q54 59 43 59 L36 59 Z"
+          fill="url(#gBlue2)">
+      <animate attributeName="opacity" values="1;0.85;1" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Huruf J -->
+  <path d="M40 27 L40 55 Q40 62 33 62 L29 62 L29 57 L32 57 Q35 57 35 54 L35 27 Z"
+        fill="white" opacity="0.95"/>
+
+  <!-- Tag </> -->
+  <g transform="translate(42,45)">
+    <text x="-8" y="4" font-family="'Courier New',monospace" font-size="9"
+          font-weight="bold" fill="rgba(255,255,255,0.7)" letter-spacing="-0.5">&lt;/&gt;
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <!-- Pixel dots berkedip -->
+  <rect x="14" y="62" width="5" height="5" rx="1.5" fill="#60A5FA">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="21" y="67" width="4" height="4" rx="1" fill="#3B82F6">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="10" y="67" width="3" height="3" rx="1" fill="#93C5FD">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- DAKAYAII slide in -->
+  <g>
+    <text x="96" y="50"
+          font-family="'Arial Black','Impact',sans-serif"
+          font-size="27" font-weight="900"
+          letter-spacing="4"
+          fill="url(#gText)"
+          filter="url(#glow)">
+      DAKAYAII
+      <animate attributeName="opacity" values="0;1" dur="0.8s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate"
+        from="-20 0" to="0 0" dur="0.8s" fill="freeze"/>
+    </text>
+
+    <!-- Garis accent tumbuh -->
+    <rect x="96" y="56" width="0" height="2" rx="1" fill="url(#gBlue)" opacity="0.7">
+      <animate attributeName="width" from="0" to="258" dur="1s" begin="0.5s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Tagline fade in -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.6s" begin="1s" fill="freeze"/>
+
+    <circle cx="100" cy="71" r="2.5" fill="#3B82F6" opacity="0.7">
+      <animate attributeName="r" values="2.5;4;2.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="106" y1="71" x2="130" y2="71" stroke="#3B82F6" stroke-width="1" opacity="0.5"/>
+
+    <text x="134" y="76" font-family="Arial,sans-serif"
+          font-size="12" letter-spacing="3" font-weight="400" fill="#94A3B8">jasaweb</text>
+
+    <text x="200" y="76" font-family="Arial,sans-serif"
+          font-size="13" letter-spacing="2" font-weight="700" fill="#60A5FA">
+      /APP
+      <animate attributeName="fill" values="#60A5FA;#93C5FD;#60A5FA" dur="3s" repeatCount="indefinite"/>
+    </text>
+
+    <line x1="240" y1="71" x2="348" y2="71" stroke="#3B82F6" stroke-width="1" opacity="0.5"/>
+    <circle cx="352" cy="71" r="2.5" fill="#3B82F6" opacity="0.7">
+      <animate attributeName="r" values="2.5;4;2.5" dur="2s" begin="1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Partikel floating -->
+  <circle cx="75" cy="15" r="2" fill="#60A5FA" opacity="0.6">
+    <animate attributeName="cy" values="15;8;15" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="340" cy="20" r="1.5" fill="#3B82F6" opacity="0.5">
+    <animate attributeName="cy" values="20;13;20" dur="4s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="380" cy="55" r="2" fill="#93C5FD" opacity="0.4">
+    <animate attributeName="cx" values="380;373;380" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="88" cy="78" r="1.5" fill="#2563EB" opacity="0.5">
+    <animate attributeName="cy" values="78;72;78" dur="2.5s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+</svg>
